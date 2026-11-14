@@ -1,0 +1,84 @@
+models:
+  target_tasks:
+    - name: "flood_susceptibility_assessment"
+      type: "classification"
+      classes: ["Low", "Moderate", "High", "Very High"]
+      class_mapping:
+        0: "Low"
+        1: "Moderate"
+        2: "High"
+        3: "Very High"
+    - name: "satellite_inundation_segmentation"
+      type: "binary_segmentation"
+      classes: ["Dry / Non-water", "Inundated / Water"]
+
+  algorithms:
+    logistic_regression:
+      solver: "lbfgs"
+      max_iter: 1000
+      class_weight: "balanced"
+      random_state: 42
+
+    random_forest:
+      n_estimators: 200
+      max_depth: 15
+      min_samples_split: 5
+      min_samples_leaf: 2
+      class_weight: "balanced_subsample"
+      n_jobs: -1
+      random_state: 42
+
+    xgboost:
+      n_estimators: 300
+      learning_rate: 0.05
+      max_depth: 6
+      subsample: 0.8
+      colsample_bytree: 0.8
+      eval_metric: "mlogloss"
+      random_state: 42
+
+    lightgbm:
+      n_estimators: 300
+      learning_rate: 0.05
+      num_leaves: 31
+      class_weight: "balanced"
+      random_state: 42
+
+    sar_unet_baseline:
+      in_channels: 2  # VV and VH dB backscatter
+      out_channels: 1 # Inundation mask
+      encoder_depth: 4
+      init_features: 32
+      batch_size: 16
+      epochs: 30
+      learning_rate: 0.001
+
+  validation:
+    strategy: "spatial_block_holdout"
+    spatial_blocks: 4  # North-East, North-West, South-East, South-West wards
+    test_size: 0.20
+    random_seed: 42
+    prevent_leakage: true
+
+  uncertainty:
+    calibration_method: "isotonic"  # or "sigmoid" (Platt scaling)
+    metrics:
+      - "expected_calibration_error_ece"
+      - "brier_score"
+      - "ensemble_entropy"
+      - "confidence_distribution"
+
+  explainability:
+    method: "TreeSHAP"
+    background_samples: 100
+    generate_summary_plot: true
+    generate_waterfall_plot: true
+    generate_dependence_plot: true
+
+  ablation_experiments:
+    - "all_modalities"
+    - "no_rainfall"
+    - "no_elevation_and_twi"
+    - "no_landcover"
+    - "no_sar_satellite"
+    - "no_spatial_holdout_naive_split"

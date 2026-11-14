@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  streamlit-ui:
+    build: .
+    container_name: aquaguard-ui
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+      - API_URL=http://fastapi-backend:8000
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./configs:/app/configs
+    depends_on:
+      - fastapi-backend
+    networks:
+      - aquaguard-network
+
+  fastapi-backend:
+    build: .
+    container_name: aquaguard-api
+    restart: unless-stopped
+    command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./configs:/app/configs
+    networks:
+      - aquaguard-network
+
+networks:
+  aquaguard-network:
+    driver: bridge

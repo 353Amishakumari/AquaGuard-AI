@@ -1,0 +1,38 @@
+project:
+  name: "AquaGuard AI"
+  tagline: "An Agentic Multimodal AI Framework for Urban Flood Prediction, Risk Assessment and Evidence-Grounded Disaster Response"
+  version: "1.0.0"
+  study_area:
+    name: "Bhubaneswar Municipal Corporation (BMC)"
+    city: "Bhubaneswar"
+    district: "Khordha"
+    state: "Odisha"
+    country: "India"
+    bounding_box:
+      min_lon: 85.7300
+      min_lat: 20.1800
+      max_lon: 85.9300
+      max_lat: 20.3800
+    crs:
+      geographic: "EPSG:4326"
+      projected: "EPSG:32645"  # UTM Zone 45N (Standard for Odisha - metric units)
+    spatial_resolution_meters: 30.0
+
+paths:
+  raw_data: "data/raw"
+  interim_data: "data/interim"
+  processed_data: "data/processed"
+  labels_data: "data/labels"
+  external_data: "data/external"
+  artifacts_models: "artifacts/models"
+  artifacts_plots: "artifacts/plots"
+  artifacts_maps: "artifacts/maps"
+  artifacts_reports: "artifacts/reports"
+  research_logs: "research/experiment_log.csv"
+
+research_principles:
+  distinguish_susceptibility_inundation_forecasting: true
+  require_data_provenance: true
+  prohibit_fabricated_results: true
+  spatial_holdout_validation: true
+  event_based_temporal_holdout: true

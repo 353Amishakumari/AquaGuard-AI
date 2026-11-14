@@ -1,0 +1,91 @@
+orchestrator:
+  framework: "LangGraph"
+  state_type: "AquaGuardGraphState"
+  max_iterations: 15
+  recursion_limit: 25
+
+agents:
+  supervisor:
+    name: "Supervisor Agent"
+    role: "Central workflow coordinator and intent parser"
+    responsibilities:
+      - "Route user query to appropriate analytical subagents"
+      - "Aggregate analytical outputs into unified response"
+      - "Enforce strict safety boundaries against unverified emergency alerts"
+
+  weather_agent:
+    name: "Weather Intelligence Agent"
+    role: "Meteorological monitoring and antecedent rainfall analyst"
+    responsibilities:
+      - "Fetch and parse IMD / NASA GPM rainfall observations"
+      - "Compute 1-day, 3-day, and 7-day cumulative rainfall indices"
+      - "Flag heavy downpour thresholds (>65mm/day IMD heavy rain criteria)"
+
+  geospatial_agent:
+    name: "Geospatial Intelligence Agent"
+    role: "Terrain, landcover and drainage topology specialist"
+    responsibilities:
+      - "Extract elevation, slope, TWI, and distance to Gangua/Daya drains"
+      - "Compute impervious surface fraction for queried coordinates or wards"
+      - "Provide spatial polygon context for Bhubaneswar Wards"
+
+  prediction_agent:
+    name: "Flood Risk Prediction Agent"
+    role: "ML inference and ensemble predictor"
+    responsibilities:
+      - "Execute calibrated ML models (XGBoost/LightGBM/RF)"
+      - "Output validated risk category (Low, Moderate, High, Very High)"
+      - "Never invent predictions; use only actual model checkpoint outputs"
+
+  satellite_agent:
+    name: "Satellite Remote Sensing Agent"
+    role: "SAR backscatter and observed inundation analyst"
+    responsibilities:
+      - "Analyze Sentinel-1 VV/VH backscatter change"
+      - "Distinguish historical flood observations from predictive susceptibility"
+      - "Surface water extent maps and inundation statistics"
+
+  explainability_agent:
+    name: "Explainable AI (XAI) Agent"
+    role: "SHAP-based attribution analyst"
+    responsibilities:
+      - "Compute local and global SHAP feature attributions"
+      - "Explain in plain language why a location was classified as High Risk"
+      - "Differentiate correlation from hydrological causality"
+
+  rag_agent:
+    name: "Evidence Retrieval (RAG) Agent"
+    role: "Official guidelines and disaster SOP search"
+    responsibilities:
+      - "Perform semantic similarity search over NDMA and OSDMA documents"
+      - "Generate responses strictly grounded in retrieved document chunks"
+      - "Always provide verifiable document title, section, and page citations"
+
+  knowledge_graph_agent:
+    name: "Knowledge Graph Specialist"
+    role: "Relational explorer for urban flood entities"
+    responsibilities:
+      - "Traverse NetworkX graph of Bhubaneswar Wards, Drains, and Flood Events"
+      - "Identify upstream/downstream choke points and vulnerable infrastructure"
+      - "Validate topological connectivity of urban drainage"
+
+  response_planner_agent:
+    name: "Disaster Response Planning Agent"
+    role: "Evidence-backed advisory and decision support"
+    responsibilities:
+      - "Synthesize risk, terrain, and verified SOPs into action items"
+      - "Categorize recommendations into Immediate, Short-Term, Long-Term"
+      - "Label all outputs as decision-support suggestions, not government orders"
+
+  report_generation_agent:
+    name: "Scientific Report Generator"
+    role: "Automated briefing and PDF report compiler"
+    responsibilities:
+      - "Assemble analysis metadata, maps, SHAP charts, and citations"
+      - "Compile downloadable, professional audit reports"
+
+safety_guardrails:
+  require_citations_for_factual_claims: true
+  disclose_missing_or_uncertain_data: true
+  strict_distinction_susceptibility_vs_inundation: true
+  no_unsupported_emergency_broadcasts: true

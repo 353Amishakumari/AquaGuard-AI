@@ -1,0 +1,94 @@
+study_area:
+  city: "Bhubaneswar"
+  state: "Odisha"
+  country: "India"
+  admin_level: "Municipal Corporation"
+  approx_area_sqkm: 161.0
+  major_rivers_and_drains:
+    - "Kuakhai River"
+    - "Daya River"
+    - "Gangua Nallah (Main Stormwater Outlet)"
+    - "10 Primary Drainage Channels (Drain No. 1 to Drain No. 10)"
+
+data_sources:
+  elevation:
+    provider: "Copernicus DEM (GLO-30)"
+    alternative_provider: "USGS SRTM 30m / AW3D30"
+    resolution_meters: 30.0
+    crs: "EPSG:4326"
+    features_derived:
+      - "elevation"
+      - "slope_degrees"
+      - "aspect_degrees"
+      - "topographic_wetness_index_twi"
+      - "flow_accumulation"
+      - "distance_to_drainage_meters"
+    license: "Open Data (CC BY 4.0 / Open Access)"
+
+  landcover:
+    provider: "ESA WorldCover 10m"
+    resolution_meters: 10.0
+    resample_target_meters: 30.0
+    classes:
+      10: "Tree cover"
+      20: "Shrubland"
+      30: "Grassland"
+      40: "Cropland"
+      50: "Built-up / Impervious surface"
+      60: "Bare / sparse vegetation"
+      70: "Snow and ice"
+      80: "Permanent water bodies"
+      90: "Herbaceous wetland"
+      95: "Mangroves"
+      100: "Moss and lichen"
+    runoff_weight_high_impervious: 50
+    license: "CC BY 4.0"
+
+  rainfall:
+    satellite_provider: "NASA GPM IMERG Final Run (GPM_3IMERGM / GPM_3IMERGDF)"
+    in_situ_provider: "India Meteorological Department (IMD) - Bhubaneswar AWS"
+    temporal_resolution: "Daily & Cumulative"
+    features_derived:
+      - "rainfall_1day_mm"
+      - "rainfall_3day_cumulative_mm"
+      - "rainfall_7day_antecedent_mm"
+      - "rainfall_intensity_max_hourly_mm"
+    license: "NASA Open Data / IMD Open Meteorological Data"
+
+  satellite_sar:
+    mission: "Copernicus Sentinel-1 (C-Band SAR)"
+    sensor_mode: "Interferometric Wide Swath (IW)"
+    product_type: "Ground Range Detected (GRD) High Resolution"
+    polarizations: ["VV", "VH"]
+    pixel_spacing_meters: 10.0
+    resample_target_meters: 30.0
+    processing_pipeline:
+      - "thermal_noise_removal"
+      - "radiometric_calibration_sigma0"
+      - "range_doppler_terrain_correction"
+      - "speckle_filtering_lee"
+      - "dual_pol_ratio_vh_vv"
+      - "thresholding_otsu_bimodality"
+    historical_benchmark_events:
+      - event_name: "Cyclone Fani"
+        acquisition_date: "2019-05-04"
+        event_type: "Tropical Cyclone & Urban Inundation"
+      - event_name: "Monsoon Inundation Peak"
+        acquisition_date: "2020-08-28"
+        event_type: "Flash Waterlogging & Mahanadi/Kuakhai Spate"
+
+  historical_flood_records:
+    datasets:
+      - "INDOFLOODS (IIT Delhi)"
+      - "IFI-Impacts (Zenodo 16994648)"
+      - "BMC Disaster Management Cell Chronic Waterlogging Wards (Ward 13, 25, 34, 45, 61, etc.)"
+    label_types:
+      - "susceptibility_class (0: Low, 1: Moderate, 2: High, 3: Very High)"
+      - "observed_inundation_mask (0: Dry, 1: Waterlogged)"
+
+  disaster_management_docs:
+    sources:
+      - "National Disaster Management Authority (NDMA) Urban Flooding Guidelines"
+      - "Odisha State Disaster Management Authority (OSDMA) Flood SOP"
+      - "Bhubaneswar Smart City Urban Drainage Master Plan"
+    storage: "data/external/documents"
