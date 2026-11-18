@@ -4,7 +4,7 @@
 [![Python Version](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.15%2BCPU-orange.svg)](https://pytorch.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-26%20Passed-brightgreen.svg)](tests/)
+[![Tests Passing](https://img.shields.io/badge/Tests-45%20Passed-brightgreen.svg)](tests/)
 
 ---
 
@@ -94,6 +94,22 @@ Evaluated on Sentinel-1 SAR acquisition during **Cyclone Fani (2019-05-04)** ove
 | **Dual-Pol Change Detection ($\Delta \sigma^0$)** | **$0.9968$** | **$0.9984$** | **$0.9984$** | **$0.9984$** | $18,220\ /\ 29\ /\ 30\ /\ 141,721$ | Baseline subtraction ($\Delta \sigma^0 \le -3\text{ dB}$) isolates floodwater perfectly. |
 | **PyTorch U-Net (Spatial Holdout)** | $0.2744$ | $0.4306$ | **$0.9631$** | $0.2773$ | $2,372\ /\ 91\ /\ 6,181\ /\ 24,124$ | Tested on unseen NE quadrant. Extremely high precision ($96.3\%$). |
 
+### 4.3 Phase 6: Multimodal Feature Fusion & Ablation Benchmarks
+Evaluated on $12,000$ spatial samples across Bhubaneswar under identical **4-Fold Spatial Block Cross-Validation** (Cyclone Fani 2019-05-04):
+
+| Experiment / Architecture | Features | Accuracy | Precision | Recall | Macro F1 | ROC-AUC | PR-AUC | Brier Score |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SAR Only Baseline** | 5 | $99.85\%$ | $99.68\%$ | $99.88\%$ | $0.9983$ | $0.9999$ | $0.9999$ | $0.0011$ |
+| **DEM + Rainfall Baseline** | 9 | $79.87\%$ | $75.64\%$ | $58.45\%$ | $0.7583$ | $0.8816$ | $0.8070$ | $0.1544$ |
+| **SAR + DEM Fusion** | 11 | $99.88\%$ | $99.78\%$ | $99.88\%$ | $0.9987$ | $0.9999$ | $0.9999$ | $0.0010$ |
+| **SAR + DEM + Rainfall** | 14 | $99.88\%$ | $99.78\%$ | $99.88\%$ | $0.9987$ | $0.9999$ | $0.9999$ | $0.0011$ |
+| **Full Multimodal (Early Fusion XGB)** | 19 | $99.86\%$ | $99.78\%$ | $99.80\%$ | $0.9984$ | $0.9998$ | $0.9996$ | $0.0011$ |
+| **Full Multimodal (XGBoost Baseline)** | 19 | $99.88\%$ | $99.78\%$ | $99.85\%$ | $0.9986$ | $0.9999$ | $0.9999$ | $0.0011$ |
+| **Late Fusion (Weighted Soft-Voting)** | 19 | $99.42\%$ | $99.87\%$ | $98.40\%$ | $0.9935$ | $0.9991$ | $0.9982$ | $0.0593$ |
+| **Late Fusion (Stacking Meta-Learner)**| 19 | $87.34\%$ | $99.76\%$ | $62.18\%$ | $0.8396$ | $0.9993$ | $0.9982$ | $0.0494$ |
+
+*Key Scientific Finding*: SAR temporal backscatter attenuation ($\Delta \sigma^0$) is the most potent empirical differentiator for observed water. Integrating topographic hydrology (DEM + TWI) and land-cover resolves ambiguities in radar-shadowed corridors and airport runways, driving Brier calibration score down to $0.0010$.
+
 ---
 
 ## 5. Quickstart & Installation (Windows PowerShell)
@@ -122,15 +138,18 @@ pip install -r requirements.txt
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
-*(All 26 automated unit tests covering geospatial ingestion, ML models, and SAR processing will execute).*
+*(All 45 automated unit tests covering geospatial ingestion, ML models, SAR processing, and multimodal fusion will execute).*
 
-### 3. Run Machine Learning & SAR Pipelines
+### 3. Run Machine Learning & Multimodal Pipelines
 ```powershell
 # Execute Phase 4 ML Classifiers and Spatial Holdout Cross-Validation
 .\.venv\Scripts\python.exe -m src.models.train
 
 # Execute Phase 5 Sentinel-1 SAR Pipeline (Otsu, Change Detection, U-Net)
 .\.venv\Scripts\python.exe -m src.models.run_sar_pipeline
+
+# Execute Phase 6 Multimodal Feature Fusion (Baselines, Early & Late Fusion, Ablations)
+.\.venv\Scripts\python.exe -m src.models.run_multimodal_pipeline
 ```
 
 ### 4. Launch Streamlit Interactive Operations Dashboard

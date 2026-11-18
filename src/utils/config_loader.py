@@ -24,3 +24,13 @@ def get_study_area_config() -> Dict[str, Any]:
     """Return study area configuration from configs/config.yaml."""
     config = load_yaml_config("configs/config.yaml")
     return config.get("project", {}).get("study_area", {})
+
+
+def get_data_config() -> Dict[str, Any]:
+    """Return data configuration from configs/data_config.yaml."""
+    return load_yaml_config("configs/data_config.yaml")
+
+
+def get_model_config() -> Dict[str, Any]:
+    """Return model configuration from configs/model_config.yaml."""
+    return load_yaml_config("configs/model_config.yaml")

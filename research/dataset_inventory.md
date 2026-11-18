@@ -59,6 +59,19 @@ All datasets are standardized to **EPSG:32645 (WGS 84 / UTM Zone 45N)** for metr
   $$\Delta \sigma^0 = \sigma^0_{\text{event}} - \sigma^0_{\text{dry}}$$
   Identifies specular backscatter attenuation induced by standing water ($\Delta \sigma^0 \le -3.0\text{ dB}$).
 
+### 3.4 Phase 6 Multimodal Fusion Dataset (`bhubaneswar_multimodal_fusion_dataset.csv`)
+- **Dimensions**: $12,000$ spatial samples $\times 26$ attributes.
+- **Target Variable**: `observed_inundation_target` ($0$ = dry land, $1$ = verified flood inundated pixel).
+  - Provenance: Derived from Sentinel-1 C-band dual-polarization change detection ($\Delta \sigma^0 \le -3.0\text{ dB}$) during Cyclone Fani (2019-05-04) calibrated against permanent water baseline (2019-04-20).
+  - Class Distribution: $4,000$ inundated samples ($33.3\%$), $8,000$ dry samples ($66.7\%$).
+- **Integrated Feature Space**:
+  - *SAR Radar*: `sar_event_vv_db`, `sar_event_vh_db`, `sar_dry_vv_db`, `sar_delta_vv_db`, `sar_pol_ratio_event_db`.
+  - *DEM Topography*: `elevation_m`, `slope_deg`, `aspect_deg`, `topographic_wetness_index`, `curvature`.
+  - *Land Cover*: `landcover_class`, `impervious_fraction`, `runoff_coefficient`, `distance_to_drainage_m`.
+  - *Meteorological*: `rainfall_1day_mm`, `rainfall_3day_mm`, `antecedent_precipitation_index_7d`.
+  - *Limitation Flags*: `flag_permanent_water`, `flag_urban_canyon`, `flag_steep_slope`.
+  - *Spatial Partitioning*: `spatial_block_id` (NW: $2,155$, NE: $4,619$, SW: $2,550$, SE: $2,676$).
+
 ---
 
 ## 4. Quality Control & Scientific Limitations

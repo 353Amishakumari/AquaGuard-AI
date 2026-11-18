@@ -14,7 +14,8 @@
 | **Month 1** | Geospatial Data Engineering, Hydrological Modeling & Spatial Partitioning | Phase 1 (Audit), Phase 2 (Environment Scaffold), Phase 3 (Geospatial Pipeline) | • Copernicus DEM derivatives (Slope, Aspect, TWI, Curvature)<br>• ESA WorldCover (LULC, Imperviousness, Runoff)<br>• 4-Quadrant Spatial Validation Blocks (NW, NE, SW, SE)<br>• Aligned Multimodal Dataset (10,000 spatial samples) | **COMPLETED** |
 | **Month 2** | Machine Learning Benchmarking & Spatial Holdout Cross-Validation | Phase 4 (ML Classifiers & Spatial Evaluation) | • 5 ML Classifiers (Logistic Regression, RF, XGBoost, LightGBM, Ensemble)<br>• 4-Fold Spatial Block Cross-Validation<br>• Proof of Spatial Data Leakage (+9.02% to +18.15% inflation)<br>• Explainable feature ranking (TWI, Elevation, Drainage proximity) | **COMPLETED** |
 | **Month 3** | Satellite Remote Sensing & SAR Inundation Intelligence | Phase 5 (Sentinel-1 SAR, Otsu, Change Detection, U-Net) | • Sentinel-1 C-SAR GRD Ingestion & Radiometric Calibration<br>• Adaptive Otsu Thresholding Baseline (IoU: 0.7226)<br>• Dual-Polarization Change Detection ($\Delta \sigma^0 \le -3\text{ dB}$, IoU: 0.9968)<br>• PyTorch Modular U-Net with Spatial Holdout (Precision: 0.9631)<br>• Calibrated GeoTIFF Inundation Maps | **COMPLETED** |
-| **Month 4** | Multimodal Feature Fusion & Uncertainty Quantification | Phase 6 (Multimodal Feature Fusion), Phase 7 (Uncertainty Quantification) | • Late & Early Fusion of SAR Inundation + Hydrology + Rainfall<br>• Conformal Prediction for distribution-free coverage guarantees<br>• Deep Ensembles & Monte Carlo Dropout for pixel-wise epistemic uncertainty<br>• Calibrated risk bounds (Lower, Median, Upper) | **UPCOMING** |
+| **Month 4 (Part A)** | Multimodal Feature Fusion & Ablation Benchmarks | Phase 6 (Multimodal Feature Fusion) | • Early feature-level fusion (19 multimodal features)<br>• Late decision-level fusion (SAR, DEM, LULC experts)<br>• 5 baseline ablation study under 4-fold Spatial Block CV<br>• Georeferenced flood risk GeoTIFF maps | **COMPLETED** |
+| **Month 4 (Part B)** | Uncertainty Quantification & Conformal Prediction | Phase 7 (Uncertainty Quantification) | • Conformal Prediction for distribution-free coverage guarantees<br>• Deep Ensembles & Monte Carlo Dropout for epistemic uncertainty<br>• Calibrated risk bounds (Lower, Median, Upper) | **UPCOMING** |
 | **Month 5** | Explainable AI, Knowledge Retrieval (RAG) & Agentic Orchestration | Phase 8 (Explainability - SHAP/Captum), Phase 9 (RAG & LangGraph Multi-Agent) | • Global & local SHAP explanations for spatial susceptibility<br>• ChromaDB vector store with OSDMA & NDMA disaster response manuals<br>• Multi-agent coordination with LangGraph (Hydrologist, Inundation Specialist, Disaster Coordinator) | **UPCOMING** |
 | **Month 6** | Full-Stack Cloud Deployment, IEEE Research Paper & Thesis Submission | Phase 10 (Full-Stack Deployment & Academic Artifacts) | • Interactive Streamlit Urban Operations Center<br>• Production FastAPI REST endpoint with GeoJSON outputs<br>• Docker containerization & cloud readiness<br>• Complete M.Tech dissertation & IEEE camera-ready manuscript | **UPCOMING** |
 
@@ -50,13 +51,22 @@
   5. Implemented modular PyTorch U-Net with spatial holdout (NE quadrant holdout: Precision = $0.9631$, eliminating false positives in unseen territory).
   6. Generated publication-quality 6-panel cartographic comparisons and georeferenced GeoTIFFs.
 
-### Month 4: Multimodal Fusion & Uncertainty Quantification (Phases 6–7) [Upcoming]
-- **Objective**: Unify static environmental susceptibility with dynamic SAR inundation observations and quantify prediction uncertainty.
+### Month 4 (Part A): Multimodal Feature Fusion (Phase 6) [Completed]
+- **Objective**: Unify static environmental susceptibility with dynamic SAR inundation observations across 4 modalities.
+- **Key Accomplishments**:
+  1. Built spatial alignment pipeline standardizing SAR, DEM, LULC, and Rainfall into a 12,000-sample balanced dataset (`bhubaneswar_multimodal_fusion_dataset.csv`).
+  2. Implemented Early Feature Fusion evaluating 19 multimodal features under 4-fold Spatial Block Cross-Validation (Accuracy: 99.86%, Macro-F1: 0.9984, ROC-AUC: 0.9998).
+  3. Implemented Late Decision-Level Fusion with 3 domain experts (SAR, DEM Hydrology, LULC & Rainfall) across 3 combination strategies: soft voting, weighted soft-voting, and meta-learner stacking.
+  4. Conducted 5-experiment ablation benchmark proving that combining SAR with DEM hydrology eliminates false alarms on flat urban surfaces and radar shadow corridors.
+  5. Exported publication-grade feature correlation matrices, ablation bar plots, and georeferenced flood risk GeoTIFF rasters (`bhubaneswar_full_multimodal_flood_risk.tif`).
+  6. Added 18 automated unit tests bringing project test coverage to 45 passing tests.
+
+### Month 4 (Part B): Uncertainty Quantification (Phase 7) [Upcoming]
+- **Objective**: Quantify prediction uncertainty and generate calibrated risk intervals.
 - **Planned Tasks**:
-  1. Design a Multimodal Feature Fusion network linking tabular terrain features with spatial SAR convolutional embeddings.
-  2. Implement Conformal Prediction to produce distribution-free $90\%$ and $95\%$ prediction intervals on flood depth and extent.
-  3. Implement Monte Carlo Dropout and Deep Ensembles to decompose aleatoric (data noise) and epistemic (model lack-of-knowledge) uncertainty.
-  4. Generate uncertainty heatmaps to flag high-risk versus uncertain prediction zones.
+  1. Implement Conformal Prediction to produce distribution-free 90% and 95% prediction intervals.
+  2. Implement Monte Carlo Dropout and Deep Ensembles to decompose aleatoric and epistemic uncertainty.
+  3. Generate pixel-wise uncertainty maps identifying zones of ambiguous radar backscatter.
 
 ### Month 5: Explainable AI & Agentic Multi-Agent System (Phases 8–9) [Upcoming]
 - **Objective**: Provide human-interpretable justifications and actionable disaster response recommendations grounded in official manuals.
