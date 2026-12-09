@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cb65d144de88997904881d632cd8fab0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; top: 10px; left: 60px; z-index: 1000; background-color: rgba(255, 255, 255, 0.92);
+                    padding: 8px 16px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); font-family: Arial, sans-serif;">
+            <h4 style="margin: 0; color: #08519c;">🌧️ AquaGuard AI – Bhubaneswar Study Area</h4>
+            <span style="font-size: 11px; color: #444;">Study Area: BMC (161 km²) | EPSG:32645 UTM 45N | Drainage & Validation Blocks</span>
+        </div>
+        
+    
+            <div class="folium-map" id="map_cb65d144de88997904881d632cd8fab0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_cb65d144de88997904881d632cd8fab0 = L.map(
+                "map_cb65d144de88997904881d632cd8fab0",
+                {
+                    center: [20.2961, 85.8245],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_cb65d144de88997904881d632cd8fab0);
+
+            
+
+        
+    
+            var tile_layer_2da580b9d8e2ce04ebf3401550101836 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2da580b9d8e2ce04ebf3401550101836.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var tile_layer_fb979e68a0f406e28a96885a983a7799 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri World Imagery",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_fb979e68a0f406e28a96885a983a7799.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var tile_layer_c624e6698933b1e3ee43802458962134 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c624e6698933b1e3ee43802458962134.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+        function geo_json_10cb12bc723f9c26edaf8a44b782e8d2_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#08519c", "dashArray": "5, 5", "fillColor": "#3182bd", "fillOpacity": 0.08, "weight": 2.5};
+            }
+        }
+
+        function geo_json_10cb12bc723f9c26edaf8a44b782e8d2_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_10cb12bc723f9c26edaf8a44b782e8d2 = L.geoJson(null, {
+                onEachFeature: geo_json_10cb12bc723f9c26edaf8a44b782e8d2_onEachFeature,
+            
+                style: geo_json_10cb12bc723f9c26edaf8a44b782e8d2_styler,
+            ...{
+}
+        });
+
+        function geo_json_10cb12bc723f9c26edaf8a44b782e8d2_add (data) {
+            geo_json_10cb12bc723f9c26edaf8a44b782e8d2
+                .addData(data);
+        }
+            geo_json_10cb12bc723f9c26edaf8a44b782e8d2_add({"bbox": [85.75, 20.2, 85.89, 20.375], "features": [{"bbox": [85.75, 20.2, 85.89, 20.375], "geometry": {"coordinates": [[[85.815, 20.375], [85.845, 20.36], [85.875, 20.335], [85.89, 20.3], [85.88, 20.25], [85.85, 20.2], [85.82, 20.21], [85.78, 20.23], [85.76, 20.26], [85.75, 20.3], [85.77, 20.34], [85.795, 20.365], [85.815, 20.375]]], "type": "Polygon"}, "id": "0", "properties": {"area_sqkm": 161.0, "name": "Bhubaneswar Municipal Corporation (BMC)"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_10cb12bc723f9c26edaf8a44b782e8d2.bindTooltip(
+                `<div>
+                     Bhubaneswar Municipal Corporation (~161 km²)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_10cb12bc723f9c26edaf8a44b782e8d2.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var feature_group_444eb5750bba37daa5c71c2de173103f = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_65dbac8f562994622b6b5ab561287388_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#636363", "fillColor": "#7fc97f", "fillOpacity": 0.15, "weight": 1.5};
+            }
+        }
+
+        function geo_json_65dbac8f562994622b6b5ab561287388_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_65dbac8f562994622b6b5ab561287388 = L.geoJson(null, {
+                onEachFeature: geo_json_65dbac8f562994622b6b5ab561287388_onEachFeature,
+            
+                style: geo_json_65dbac8f562994622b6b5ab561287388_styler,
+            ...{
+}
+        });
+
+        function geo_json_65dbac8f562994622b6b5ab561287388_add (data) {
+            geo_json_65dbac8f562994622b6b5ab561287388
+                .addData(data);
+        }
+            geo_json_65dbac8f562994622b6b5ab561287388_add({"features": [{"geometry": {"coordinates": [[[85.73, 20.285], [85.8245, 20.285], [85.8245, 20.38], [85.73, 20.38], [85.73, 20.285]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_65dbac8f562994622b6b5ab561287388.bindTooltip(
+                `<div>
+                     Validation Block: North-West (Chandrasekharpur, Patia, Infocity) (NW_BLOCK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_65dbac8f562994622b6b5ab561287388.addTo(feature_group_444eb5750bba37daa5c71c2de173103f);
+        
+    
+        function geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#636363", "fillColor": "#beaed4", "fillOpacity": 0.15, "weight": 1.5};
+            }
+        }
+
+        function geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3ef3c7f3dfb07dc3baf8158de6704e46 = L.geoJson(null, {
+                onEachFeature: geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_onEachFeature,
+            
+                style: geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_styler,
+            ...{
+}
+        });
+
+        function geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_add (data) {
+            geo_json_3ef3c7f3dfb07dc3baf8158de6704e46
+                .addData(data);
+        }
+            geo_json_3ef3c7f3dfb07dc3baf8158de6704e46_add({"features": [{"geometry": {"coordinates": [[[85.8245, 20.285], [85.93, 20.285], [85.93, 20.38], [85.8245, 20.38], [85.8245, 20.285]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_3ef3c7f3dfb07dc3baf8158de6704e46.bindTooltip(
+                `<div>
+                     Validation Block: North-East (Mancheswar, Rasulgarh, Vani Vihar) (NE_BLOCK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_3ef3c7f3dfb07dc3baf8158de6704e46.addTo(feature_group_444eb5750bba37daa5c71c2de173103f);
+        
+    
+        function geo_json_70961c1ce310f54d96f07e2dc2663819_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#636363", "fillColor": "#fdc086", "fillOpacity": 0.15, "weight": 1.5};
+            }
+        }
+
+        function geo_json_70961c1ce310f54d96f07e2dc2663819_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_70961c1ce310f54d96f07e2dc2663819 = L.geoJson(null, {
+                onEachFeature: geo_json_70961c1ce310f54d96f07e2dc2663819_onEachFeature,
+            
+                style: geo_json_70961c1ce310f54d96f07e2dc2663819_styler,
+            ...{
+}
+        });
+
+        function geo_json_70961c1ce310f54d96f07e2dc2663819_add (data) {
+            geo_json_70961c1ce310f54d96f07e2dc2663819
+                .addData(data);
+        }
+            geo_json_70961c1ce310f54d96f07e2dc2663819_add({"features": [{"geometry": {"coordinates": [[[85.73, 20.18], [85.8245, 20.18], [85.8245, 20.285], [85.73, 20.285], [85.73, 20.18]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_70961c1ce310f54d96f07e2dc2663819.bindTooltip(
+                `<div>
+                     Validation Block: South-West (Khandagiri, Pokhariput, Sundarpada) (SW_BLOCK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_70961c1ce310f54d96f07e2dc2663819.addTo(feature_group_444eb5750bba37daa5c71c2de173103f);
+        
+    
+        function geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#636363", "fillColor": "#ffff99", "fillOpacity": 0.15, "weight": 1.5};
+            }
+        }
+
+        function geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_ca667dbdd2e9f9ce7da021a92ea3279f = L.geoJson(null, {
+                onEachFeature: geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_onEachFeature,
+            
+                style: geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_styler,
+            ...{
+}
+        });
+
+        function geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_add (data) {
+            geo_json_ca667dbdd2e9f9ce7da021a92ea3279f
+                .addData(data);
+        }
+            geo_json_ca667dbdd2e9f9ce7da021a92ea3279f_add({"features": [{"geometry": {"coordinates": [[[85.8245, 20.18], [85.93, 20.18], [85.93, 20.285], [85.8245, 20.285], [85.8245, 20.18]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_ca667dbdd2e9f9ce7da021a92ea3279f.bindTooltip(
+                `<div>
+                     Validation Block: South-East (Old Town, Dhauli, Gangua Basin, Laxmisagar) (SE_BLOCK)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_ca667dbdd2e9f9ce7da021a92ea3279f.addTo(feature_group_444eb5750bba37daa5c71c2de173103f);
+        
+    
+            feature_group_444eb5750bba37daa5c71c2de173103f.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_62578508c61efad0def7fb9b3fb40759_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#08519c", "opacity": 0.85, "weight": 4.5};
+            }
+        }
+
+        function geo_json_62578508c61efad0def7fb9b3fb40759_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_62578508c61efad0def7fb9b3fb40759 = L.geoJson(null, {
+                onEachFeature: geo_json_62578508c61efad0def7fb9b3fb40759_onEachFeature,
+            
+                style: geo_json_62578508c61efad0def7fb9b3fb40759_styler,
+            ...{
+}
+        });
+
+        function geo_json_62578508c61efad0def7fb9b3fb40759_add (data) {
+            geo_json_62578508c61efad0def7fb9b3fb40759
+                .addData(data);
+        }
+            geo_json_62578508c61efad0def7fb9b3fb40759_add({"features": [{"geometry": {"coordinates": [[85.845, 20.36], [85.875, 20.335], [85.89, 20.3], [85.885, 20.27], [85.88, 20.25]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_62578508c61efad0def7fb9b3fb40759.bindTooltip(
+                `<div>
+                     Kuakhai River (River) - Flow: North to South-East
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_62578508c61efad0def7fb9b3fb40759.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#08519c", "opacity": 0.85, "weight": 4.5};
+            }
+        }
+
+        function geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe = L.geoJson(null, {
+                onEachFeature: geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_onEachFeature,
+            
+                style: geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_styler,
+            ...{
+}
+        });
+
+        function geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_add (data) {
+            geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe
+                .addData(data);
+        }
+            geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe_add({"features": [{"geometry": {"coordinates": [[85.88, 20.25], [85.865, 20.22], [85.85, 20.2], [85.83, 20.19]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe.bindTooltip(
+                `<div>
+                     Daya River (River) - Flow: East to South-West
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_9dc82a1a3d11d8bf50ec257cdb8dfffe.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_3237e51f11fbe56f3eaab35b8d5e1335_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#006d2c", "opacity": 0.85, "weight": 3.5};
+            }
+        }
+
+        function geo_json_3237e51f11fbe56f3eaab35b8d5e1335_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3237e51f11fbe56f3eaab35b8d5e1335 = L.geoJson(null, {
+                onEachFeature: geo_json_3237e51f11fbe56f3eaab35b8d5e1335_onEachFeature,
+            
+                style: geo_json_3237e51f11fbe56f3eaab35b8d5e1335_styler,
+            ...{
+}
+        });
+
+        function geo_json_3237e51f11fbe56f3eaab35b8d5e1335_add (data) {
+            geo_json_3237e51f11fbe56f3eaab35b8d5e1335
+                .addData(data);
+        }
+            geo_json_3237e51f11fbe56f3eaab35b8d5e1335_add({"features": [{"geometry": {"coordinates": [[85.78, 20.33], [85.805, 20.3], [85.82, 20.27], [85.835, 20.245], [85.85, 20.215], [85.855, 20.205]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_3237e51f11fbe56f3eaab35b8d5e1335.bindTooltip(
+                `<div>
+                     Gangua Nallah (Main Drainage Channel) (Primary Natural Channel) - Flow: West-North to South Daya Outfall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_3237e51f11fbe56f3eaab35b8d5e1335.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_96fabbf4f60ec1cf2f8db514d6428d29_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#02818a", "opacity": 0.85, "weight": 2.5};
+            }
+        }
+
+        function geo_json_96fabbf4f60ec1cf2f8db514d6428d29_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_96fabbf4f60ec1cf2f8db514d6428d29 = L.geoJson(null, {
+                onEachFeature: geo_json_96fabbf4f60ec1cf2f8db514d6428d29_onEachFeature,
+            
+                style: geo_json_96fabbf4f60ec1cf2f8db514d6428d29_styler,
+            ...{
+}
+        });
+
+        function geo_json_96fabbf4f60ec1cf2f8db514d6428d29_add (data) {
+            geo_json_96fabbf4f60ec1cf2f8db514d6428d29
+                .addData(data);
+        }
+            geo_json_96fabbf4f60ec1cf2f8db514d6428d29_add({"features": [{"geometry": {"coordinates": [[85.83, 20.245], [85.838, 20.24], [85.845, 20.235]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_96fabbf4f60ec1cf2f8db514d6428d29.bindTooltip(
+                `<div>
+                     Drain No. 1 (Kedargouri Nallah) (Storm Drain) - Flow: Old Town to Gangua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_96fabbf4f60ec1cf2f8db514d6428d29.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#02818a", "opacity": 0.85, "weight": 2.5};
+            }
+        }
+
+        function geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b = L.geoJson(null, {
+                onEachFeature: geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_onEachFeature,
+            
+                style: geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_styler,
+            ...{
+}
+        });
+
+        function geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_add (data) {
+            geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b
+                .addData(data);
+        }
+            geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b_add({"features": [{"geometry": {"coordinates": [[85.81, 20.3], [85.825, 20.29], [85.835, 20.275]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b.bindTooltip(
+                `<div>
+                     Drain No. 4 (Jaydev Vihar - Vani Vihar Nallah) (Storm Drain) - Flow: Nayapalli to Gangua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_a366f67eb5c4cd38c8f9c25bf3aef35b.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_db035a044b057f1f8f93ab54fec03beb_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#02818a", "opacity": 0.85, "weight": 2.5};
+            }
+        }
+
+        function geo_json_db035a044b057f1f8f93ab54fec03beb_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_db035a044b057f1f8f93ab54fec03beb = L.geoJson(null, {
+                onEachFeature: geo_json_db035a044b057f1f8f93ab54fec03beb_onEachFeature,
+            
+                style: geo_json_db035a044b057f1f8f93ab54fec03beb_styler,
+            ...{
+}
+        });
+
+        function geo_json_db035a044b057f1f8f93ab54fec03beb_add (data) {
+            geo_json_db035a044b057f1f8f93ab54fec03beb
+                .addData(data);
+        }
+            geo_json_db035a044b057f1f8f93ab54fec03beb_add({"features": [{"geometry": {"coordinates": [[85.785, 20.275], [85.8, 20.255], [85.82, 20.24]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_db035a044b057f1f8f93ab54fec03beb.bindTooltip(
+                `<div>
+                     Drain No. 8 (Baramunda - Pokhariput Channel) (Storm Drain) - Flow: Baramunda to Gangua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_db035a044b057f1f8f93ab54fec03beb.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+        function geo_json_4dea66647399a82f260778387b077ce1_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#02818a", "opacity": 0.85, "weight": 2.5};
+            }
+        }
+
+        function geo_json_4dea66647399a82f260778387b077ce1_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4dea66647399a82f260778387b077ce1 = L.geoJson(null, {
+                onEachFeature: geo_json_4dea66647399a82f260778387b077ce1_onEachFeature,
+            
+                style: geo_json_4dea66647399a82f260778387b077ce1_styler,
+            ...{
+}
+        });
+
+        function geo_json_4dea66647399a82f260778387b077ce1_add (data) {
+            geo_json_4dea66647399a82f260778387b077ce1
+                .addData(data);
+        }
+            geo_json_4dea66647399a82f260778387b077ce1_add({"features": [{"geometry": {"coordinates": [[85.835, 20.32], [85.855, 20.31], [85.865, 20.295]], "type": "LineString"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4dea66647399a82f260778387b077ce1.bindTooltip(
+                `<div>
+                     Drain No. 10 (Sainik School - Mancheswar Channel) (Storm Drain) - Flow: Mancheswar to Kuakhai/Gangua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            geo_json_4dea66647399a82f260778387b077ce1.addTo(feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa);
+        
+    
+            feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var feature_group_d981b6c4cbbdfd822522582f8832cbb2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_827d915b2f4824d9e7fdb909751a9eea = L.circleMarker(
+                [20.293, 85.827],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_918aa4548d251b5e512cee38d3f77ab8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_09cfca68ebaa9fe22e517c1a566fda32 = $(`<div id="html_09cfca68ebaa9fe22e517c1a566fda32" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Acharya Vihar (NH-16 Underpass)</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 27</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 24.5 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~1.2 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Low elevation underpass, convergence of runoff from Jaydev Vihar</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_918aa4548d251b5e512cee38d3f77ab8.setContent(html_09cfca68ebaa9fe22e517c1a566fda32);
+            
+        
+
+        circle_marker_827d915b2f4824d9e7fdb909751a9eea.bindPopup(popup_918aa4548d251b5e512cee38d3f77ab8)
+        ;
+
+        
+    
+    
+            circle_marker_827d915b2f4824d9e7fdb909751a9eea.bindTooltip(
+                `<div>
+                     Historical Hotspot: Acharya Vihar (NH-16 Underpass) (Ward 27)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c7727d074040f2463f9b3b567e331cfc = L.circleMarker(
+                [20.298, 85.812],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_82c1003b0c5e139191c5fac15014624e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0a38ba53cf917044b4c370e7d6780e6a = $(`<div id="html_0a38ba53cf917044b4c370e7d6780e6a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Nayapalli (Near ISKCON Temple)</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 25</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 28.0 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~1.0 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Obstruction of natural drain by unauthorized construction and road elevation</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_82c1003b0c5e139191c5fac15014624e.setContent(html_0a38ba53cf917044b4c370e7d6780e6a);
+            
+        
+
+        circle_marker_c7727d074040f2463f9b3b567e331cfc.bindPopup(popup_82c1003b0c5e139191c5fac15014624e)
+        ;
+
+        
+    
+    
+            circle_marker_c7727d074040f2463f9b3b567e331cfc.bindTooltip(
+                `<div>
+                     Historical Hotspot: Nayapalli (Near ISKCON Temple) (Ward 25)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c281d6a384c360bacfcd7d9d9cd909fb = L.circleMarker(
+                [20.301, 85.819],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_490d91067a896d93a855c0616fd1460c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c943e40f4999c756ff9abe7746a3a864 = $(`<div id="html_c943e40f4999c756ff9abe7746a3a864" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Jaydev Vihar Square</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 26</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 29.2 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~0.8 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Drain No. 4 capacity exceedance during heavy rainfall (>50mm/hr)</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_490d91067a896d93a855c0616fd1460c.setContent(html_c943e40f4999c756ff9abe7746a3a864);
+            
+        
+
+        circle_marker_c281d6a384c360bacfcd7d9d9cd909fb.bindPopup(popup_490d91067a896d93a855c0616fd1460c)
+        ;
+
+        
+    
+    
+            circle_marker_c281d6a384c360bacfcd7d9d9cd909fb.bindTooltip(
+                `<div>
+                     Historical Hotspot: Jaydev Vihar Square (Ward 26)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae2ff1365d444a23474dda2e6b093ec8 = L.circleMarker(
+                [20.278, 85.853],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_44a42f5cf9ebf4fedee496c78c047b55 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4b36fb167112225552a3f4e51d59ca88 = $(`<div id="html_4b36fb167112225552a3f4e51d59ca88" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Bomikhal / Cuttack-Puri Road</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 32</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 22.0 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~1.1 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Low gradient, backwater effect from Drain No. 1 and Gangua</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_44a42f5cf9ebf4fedee496c78c047b55.setContent(html_4b36fb167112225552a3f4e51d59ca88);
+            
+        
+
+        circle_marker_ae2ff1365d444a23474dda2e6b093ec8.bindPopup(popup_44a42f5cf9ebf4fedee496c78c047b55)
+        ;
+
+        
+    
+    
+            circle_marker_ae2ff1365d444a23474dda2e6b093ec8.bindTooltip(
+                `<div>
+                     Historical Hotspot: Bomikhal / Cuttack-Puri Road (Ward 32)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6575897cd7ffe0bcb07aaa4683d0bebf = L.circleMarker(
+                [20.238, 85.834],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_ce2dcd8c40bf0fea3f122e2ca9e3389e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_084ab5f90898afcf8e6a94bb6f636351 = $(`<div id="html_084ab5f90898afcf8e6a94bb6f636351" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Old Town (Gangua Basin / Lingaraj Peripheral)</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 57</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 18.5 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~1.5 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Lowest topographical elevation in BMC, backflow from Daya River</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_ce2dcd8c40bf0fea3f122e2ca9e3389e.setContent(html_084ab5f90898afcf8e6a94bb6f636351);
+            
+        
+
+        circle_marker_6575897cd7ffe0bcb07aaa4683d0bebf.bindPopup(popup_ce2dcd8c40bf0fea3f122e2ca9e3389e)
+        ;
+
+        
+    
+    
+            circle_marker_6575897cd7ffe0bcb07aaa4683d0bebf.bindTooltip(
+                `<div>
+                     Historical Hotspot: Old Town (Gangua Basin / Lingaraj Peripheral) (Ward 57)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_83395e030f1fc5c030d79ae7964cea2f = L.circleMarker(
+                [20.218, 85.808],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_b5cd90d0e723f04c56896b78b79b1ca9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0869e340908674a74121d343a2fe5fa1 = $(`<div id="html_0869e340908674a74121d343a2fe5fa1" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Sundarpada Lowlands</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 61</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 17.8 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~1.4 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Agricultural wetland conversion to residential without arterial storm drainage</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_b5cd90d0e723f04c56896b78b79b1ca9.setContent(html_0869e340908674a74121d343a2fe5fa1);
+            
+        
+
+        circle_marker_83395e030f1fc5c030d79ae7964cea2f.bindPopup(popup_b5cd90d0e723f04c56896b78b79b1ca9)
+        ;
+
+        
+    
+    
+            circle_marker_83395e030f1fc5c030d79ae7964cea2f.bindTooltip(
+                `<div>
+                     Historical Hotspot: Sundarpada Lowlands (Ward 61)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd38cf232fef1541e3045c96c0a68cbd = L.circleMarker(
+                [20.297, 85.867],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_b8148f570c959415dcd6c75afac03f9b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_077fac6bbc90fca2714f17f05fa5b5ab = $(`<div id="html_077fac6bbc90fca2714f17f05fa5b5ab" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Rasulgarh Square (Drain 10 Outfall)</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 34</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 23.0 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~0.9 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Culvert choking and flyover runoff confluence</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_b8148f570c959415dcd6c75afac03f9b.setContent(html_077fac6bbc90fca2714f17f05fa5b5ab);
+            
+        
+
+        circle_marker_bd38cf232fef1541e3045c96c0a68cbd.bindPopup(popup_b8148f570c959415dcd6c75afac03f9b)
+        ;
+
+        
+    
+    
+            circle_marker_bd38cf232fef1541e3045c96c0a68cbd.bindTooltip(
+                `<div>
+                     Historical Hotspot: Rasulgarh Square (Drain 10 Outfall) (Ward 34)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d92fc4575f38aceae90a13dc5295946 = L.circleMarker(
+                [20.274, 85.789],
+                {"bubblingMouseEvents": true, "color": "#990000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31a1c", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 2}
+            ).addTo(feature_group_d981b6c4cbbdfd822522582f8832cbb2);
+        
+    
+        var popup_041b9453b9868344fff0de2f569f24cb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_86f93ed31b34c279845bd8ecb8a02b92 = $(`<div id="html_86f93ed31b34c279845bd8ecb8a02b92" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; min-width: 220px; font-size: 13px;">                 <h4 style="margin: 0 0 5px 0; color: #b30000;">⚠️ Baramunda (Near Bus Stand)</h4>                 <p style="margin: 2px 0;"><b>Ward No:</b> 48</p>                 <p style="margin: 2px 0;"><b>Elevation:</b> 34.0 m</p>                 <p style="margin: 2px 0;"><b>Historical Peak Depth:</b> ~0.7 m</p>                 <p style="margin: 2px 0;"><b>Cause:</b> Drain No. 8 bottle-neck at highway crossing</p>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <span style="font-size: 10px; color: #555; background: #fee8c8; padding: 2px 4px; border-radius: 3px;">                     📌 Note: Historical Observation (Not Live Alert)                 </span>             </div>             </div>`)[0];
+                popup_041b9453b9868344fff0de2f569f24cb.setContent(html_86f93ed31b34c279845bd8ecb8a02b92);
+            
+        
+
+        circle_marker_0d92fc4575f38aceae90a13dc5295946.bindPopup(popup_041b9453b9868344fff0de2f569f24cb)
+        ;
+
+        
+    
+    
+            circle_marker_0d92fc4575f38aceae90a13dc5295946.bindTooltip(
+                `<div>
+                     Historical Hotspot: Baramunda (Near Bus Stand) (Ward 48)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_d981b6c4cbbdfd822522582f8832cbb2.addTo(map_cb65d144de88997904881d632cd8fab0);
+        
+    
+            var layer_control_9fff16ac0b7427f73c5083a74e036cdb_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_2da580b9d8e2ce04ebf3401550101836,
+                    "Satellite Imagery" : tile_layer_fb979e68a0f406e28a96885a983a7799,
+                    "Standard OpenStreetMap" : tile_layer_c624e6698933b1e3ee43802458962134,
+                },
+                overlays :  {
+                    "BMC Administrative Boundary" : geo_json_10cb12bc723f9c26edaf8a44b782e8d2,
+                    "Spatial Validation Blocks (Holdout CV)" : feature_group_444eb5750bba37daa5c71c2de173103f,
+                    "Hydrological Drainage \u0026 Rivers" : feature_group_44b69b0f4b702ab65f5bd06b2bc1a2fa,
+                    "Historical Waterlogging Hotspots" : feature_group_d981b6c4cbbdfd822522582f8832cbb2,
+                },
+            };
+            let layer_control_9fff16ac0b7427f73c5083a74e036cdb = L.control.layers(
+                layer_control_9fff16ac0b7427f73c5083a74e036cdb_layers.base_layers,
+                layer_control_9fff16ac0b7427f73c5083a74e036cdb_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_cb65d144de88997904881d632cd8fab0);
+
+        
+    
+            var tile_layer_21d657f5917c3037f24d4cad851ed3b9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_f9cb6b00066583daf5237daaa510b3b8 = new L.Control.MiniMap(
+                tile_layer_21d657f5917c3037f24d4cad851ed3b9,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_cb65d144de88997904881d632cd8fab0.addControl(mini_map_f9cb6b00066583daf5237daaa510b3b8);
+        
+</script>
+</html>

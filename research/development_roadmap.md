@@ -15,7 +15,7 @@
 | **Month 2** | Machine Learning Benchmarking & Spatial Holdout Cross-Validation | Phase 4 (ML Classifiers & Spatial Evaluation) | • 5 ML Classifiers (Logistic Regression, RF, XGBoost, LightGBM, Ensemble)<br>• 4-Fold Spatial Block Cross-Validation<br>• Proof of Spatial Data Leakage (+9.02% to +18.15% inflation)<br>• Explainable feature ranking (TWI, Elevation, Drainage proximity) | **COMPLETED** |
 | **Month 3** | Satellite Remote Sensing & SAR Inundation Intelligence | Phase 5 (Sentinel-1 SAR, Otsu, Change Detection, U-Net) | • Sentinel-1 C-SAR GRD Ingestion & Radiometric Calibration<br>• Adaptive Otsu Thresholding Baseline (IoU: 0.7226)<br>• Dual-Polarization Change Detection ($\Delta \sigma^0 \le -3\text{ dB}$, IoU: 0.9968)<br>• PyTorch Modular U-Net with Spatial Holdout (Precision: 0.9631)<br>• Calibrated GeoTIFF Inundation Maps | **COMPLETED** |
 | **Month 4 (Part A)** | Multimodal Feature Fusion & Ablation Benchmarks | Phase 6 (Multimodal Feature Fusion) | • Early feature-level fusion (19 multimodal features)<br>• Late decision-level fusion (SAR, DEM, LULC experts)<br>• 5 baseline ablation study under 4-fold Spatial Block CV<br>• Georeferenced flood risk GeoTIFF maps | **COMPLETED** |
-| **Month 4 (Part B)** | Uncertainty Quantification & Conformal Prediction | Phase 7 (Uncertainty Quantification) | • Conformal Prediction for distribution-free coverage guarantees<br>• Deep Ensembles & Monte Carlo Dropout for epistemic uncertainty<br>• Calibrated risk bounds (Lower, Median, Upper) | **UPCOMING** |
+| **Month 4 (Part B)** | Uncertainty Quantification & Conformal Prediction | Phase 7 (Uncertainty Quantification) | • 5-Member Deep Ensemble (M=5) with spatial block holdout<br>• Epistemic vs Aleatoric uncertainty decomposition (Mutual Info & Entropy)<br>• Split Conformal Prediction (90%, 95%, 99% coverage guarantees)<br>• Reliability diagrams & ECE calibration benchmarking | **COMPLETED** |
 | **Month 5** | Explainable AI, Knowledge Retrieval (RAG) & Agentic Orchestration | Phase 8 (Explainability - SHAP/Captum), Phase 9 (RAG & LangGraph Multi-Agent) | • Global & local SHAP explanations for spatial susceptibility<br>• ChromaDB vector store with OSDMA & NDMA disaster response manuals<br>• Multi-agent coordination with LangGraph (Hydrologist, Inundation Specialist, Disaster Coordinator) | **UPCOMING** |
 | **Month 6** | Full-Stack Cloud Deployment, IEEE Research Paper & Thesis Submission | Phase 10 (Full-Stack Deployment & Academic Artifacts) | • Interactive Streamlit Urban Operations Center<br>• Production FastAPI REST endpoint with GeoJSON outputs<br>• Docker containerization & cloud readiness<br>• Complete M.Tech dissertation & IEEE camera-ready manuscript | **UPCOMING** |
 
@@ -61,24 +61,37 @@
   5. Exported publication-grade feature correlation matrices, ablation bar plots, and georeferenced flood risk GeoTIFF rasters (`bhubaneswar_full_multimodal_flood_risk.tif`).
   6. Added 18 automated unit tests bringing project test coverage to 45 passing tests.
 
-### Month 4 (Part B): Uncertainty Quantification (Phase 7) [Upcoming]
-- **Objective**: Quantify prediction uncertainty and generate calibrated risk intervals.
-- **Planned Tasks**:
-  1. Implement Conformal Prediction to produce distribution-free 90% and 95% prediction intervals.
-  2. Implement Monte Carlo Dropout and Deep Ensembles to decompose aleatoric and epistemic uncertainty.
-  3. Generate pixel-wise uncertainty maps identifying zones of ambiguous radar backscatter.
+### Month 4 (Part B): Uncertainty Quantification & Conformal Prediction (Phase 7) [Completed]
+- **Objective**: Quantify predictive uncertainty, isolate epistemic lack-of-knowledge from aleatoric observation noise, and establish distribution-free coverage guarantees.
+- **Key Accomplishments**:
+  1. Implemented 5-Member Deep Ensemble (`DeepEnsemble`) in PyTorch trained across 4-fold Spatial Block Cross-Validation (Accuracy: 99.92%, Macro-F1: 0.9992, ROC-AUC: 0.9997, Brier: 0.0007).
+  2. Formulated information-theoretic uncertainty decomposition separating total Shannon entropy ($H(\bar{p})$) into epistemic mutual information ($I(y, \mathbf{w} \mid x)$) and aleatoric expected entropy ($\mathbb{E}[H(p)]$).
+  3. Built inductive Split Conformal Prediction (`SplitConformalClassifier`) with finite-sample corrections at 90%, 95%, and 99% nominal coverage levels.
+  4. Conducted spatial cross-conformal block shifts analysis, quantifying empirical exchangeability degradation under spatial autocorrelation.
+  5. Evaluated model calibration (ECE = 0.0005, NLL = 0.0054) and exported reliability curves and confidence histograms.
+  6. Generated 4 georeferenced GeoTIFF uncertainty layers (`deep_ensemble_flood_prob.tif`, `epistemic_uncertainty_mi.tif`, `aleatoric_uncertainty_entropy.tif`, `conformal_prediction_sets_95.tif`).
+  7. Added automated unit tests bringing test coverage to 62 passing tests.
 
-### Month 5: Explainable AI & Agentic Multi-Agent System (Phases 8–9) [Upcoming]
-- **Objective**: Provide human-interpretable justifications and actionable disaster response recommendations grounded in official manuals.
-- **Planned Tasks**:
-  1. Implement SHAP (TreeExplainer and KernelExplainer) and Captum (Integrated Gradients) to generate spatial attribution heatmaps.
-  2. Construct a ChromaDB vector database ingested with National Disaster Management Authority (NDMA) and Odisha State Disaster Management Authority (OSDMA) Standard Operating Procedures (SOPs).
-  3. Implement LangGraph multi-agent orchestration featuring:
-     - **Hydrological Analyst Agent**: Analyzes DEM, runoff, and catchment accumulation.
-     - **Satellite SAR Specialist Agent**: Interprets radar backscatter changes and flooded extents.
-     - **Disaster Response Coordinator Agent**: Generates ward-level evacuation and resource deployment plans with cited disaster guidelines.
+### Month 5 (Part A): Explainable AI — SHAP & Captum (Phase 8) [Completed]
+- **Objective**: Provide human-interpretable justifications and axiomatic feature attributions across 19 multimodal features.
+- **Key Accomplishments**:
+  1. Implemented Tree SHAP (`ShapExplainer`) computing cooperative game-theoretic Shapley values and local feature contributions with robust surrogate fallbacks.
+  2. Implemented axiomatic gradient attribution via Captum (`CaptumExplainer`) with Integrated Gradients, Saliency maps, Feature Ablation, and perturbation stability testing on PyTorch models.
+  3. Built `MultimodalExplainer` disaggregating attributions into 4 domain groups: SAR Radar (82.73%), DEM Topography (12.63%), Landcover (4.64%), and Hydrometeorology (0.00%).
+  4. Built `ExplanationEvaluator` verifying 100% strictly monotonic faithfulness ($\text{Spearman }\rho = 1.0000$), high Lipschitz stability ($\text{Cosine Sim} = 0.9978$), and strong cross-method consistency ($\rho = 0.7731$).
+  5. Built `ExplanationVisualizer` generating publication figures and georeferenced GeoTIFF `top_explaining_modality.tif`.
+  6. Added 10 automated unit tests bringing total repository coverage to **72 passing tests (100% pass rate)**.
 
-### Month 6: Operational Deployment & Academic Dissemination (Phase 10) [Upcoming]
+### Month 5 (Part B): Evidence-Grounded Disaster RAG (Phase 9) [Upcoming]
+- **Objective**: Construct verified document ingestion, chunking, ChromaDB vector retrieval, citation validation, and retrieval metrics (Precision@K, Recall@K, MRR) grounded in NDMA/OSDMA manuals.
+
+### Month 6 (Part A): LangGraph Multi-Agent Orchestration (Phase 10) [Upcoming]
+- **Objective**: Build coordinated stateful multi-agent system (Data Intelligence, Flood Assessment, Uncertainty, Explainability, Evidence, Disaster Response, Report Generator).
+
+### Month 6 (Part B): Production Application, Deployment & Final Paper (Phases 11–13) [Upcoming]
+- **Phase 11**: Streamlit frontend + FastAPI backend.
+- **Phase 12**: Containerization with Docker & Cloud Deployment.
+- **Phase 13**: Cross-event validation (2020 Mahanadi flood spate), statistical ablations, and IEEE/Scopus research manuscript.
 - **Objective**: Deliver a production-grade, containerized software system and camera-ready academic thesis/paper.
 - **Planned Tasks**:
   1. Develop a high-performance Streamlit Urban Flood Operations Center with interactive Folium map layers and real-time scenario simulation.

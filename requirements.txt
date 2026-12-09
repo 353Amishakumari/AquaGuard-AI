@@ -26,11 +26,13 @@ torchvision>=0.16.0
 
 # --- Explainability & Uncertainty ---
 shap>=0.43.0
+captum>=0.9.0
 
 # --- Knowledge Graph, RAG & Vector Database ---
 networkx>=3.2.0
 chromadb>=0.4.22
 sentence-transformers>=2.2.2
+nltk>=3.8.1
 langchain>=0.1.0
 langchain-core>=0.1.0
 langchain-community>=0.0.10

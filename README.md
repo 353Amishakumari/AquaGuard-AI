@@ -1,180 +1,140 @@
 # AquaGuard AI
-### An Uncertainty-Aware Multimodal Agentic AI Framework for Urban Flood Risk Assessment and Evidence-Grounded Disaster Response
+### An AI-Powered SAR Satellite Flood Intelligence, Uncertainty-Aware Risk Assessment, Explainable AI, and Disaster Management System
 
 [![Python Version](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.15%2BCPU-orange.svg)](https://pytorch.org/)
-[![Tests Passing](https://img.shields.io/badge/Tests-45%20Passed-brightgreen.svg)](tests/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![LangGraph](https://img.shields.io/badge/Orchestration-7--Agent%20LangGraph-blueviolet.svg)](src/workflows/aquaguard_graph.py)
+[![PyTorch](https://img.shields.io/badge/PyTorch-U--Net%20%26%20Deep%20Ensemble-orange.svg)](src/models/unet.py)
 
 ---
 
-## 1. Executive Summary & Research Scope
-**AquaGuard AI** is a research-grade, industry-standard artificial intelligence system developed as an M.Tech final-year research project in Computer Science & Engineering (Artificial Intelligence & Data Science). The framework unifies:
-1. **Hydrological & Topographic Modeling**: High-resolution Digital Elevation Models (Copernicus DEM GLO-30) and land-use land-cover dynamics (ESA WorldCover).
-2. **Satellite Remote Sensing (SAR)**: Sentinel-1 C-band Synthetic Aperture Radar (IW GRD) with dual-polarization ($\text{VV} + \text{VH}$) backscatter calibration and temporal differential change detection ($\Delta \sigma^0$).
-3. **Spatial Machine Learning**: Gradient boosted decision trees (XGBoost, LightGBM) and ensemble voting evaluated under strict **4-Fold Spatial Block Cross-Validation** to eliminate spatial data leakage.
-4. **Deep Inundation Segmentation**: Modular PyTorch U-Net architecture trained on real-world extreme flood events (Cyclone Fani 2019) with spatial quadrant holdouts.
-5. **Uncertainty-Aware Agentic Intelligence (Planned Phases 6–10)**: Conformal prediction, SHAP explainability, LangGraph multi-agent orchestration, and NDMA/OSDMA evidence-grounded Retrieval-Augmented Generation (RAG).
+## 1. Project Title
+**AquaGuard AI:** An Uncertainty-Aware Multimodal Agentic AI Framework for Urban Flood Risk Assessment, Explainable Intelligence, and Evidence-Grounded Disaster Response.
 
-**Initial Geographical Focus**: Bhubaneswar Municipal Corporation (BMC), Odisha, India  
-Bounding Coordinates: $85.73^\circ\text{E} - 85.93^\circ\text{E},\ 20.18^\circ\text{N} - 20.38^\circ\text{N}$ (UTM Zone 45N / `EPSG:32645`).
+## 2. Research Abstract
+AquaGuard AI unifies Copernicus Sentinel-1 C-band Synthetic Aperture Radar (SAR) flood mapping, spatial block machine learning, deep ensemble uncertainty quantification, split conformal prediction, dual-paradigm explainable AI (TreeSHAP and Captum Integrated Gradients), and hybrid Retrieval-Augmented Generation (BM25 + ChromaDB) inside a 7-agent LangGraph workflow for Bhubaneswar Municipal Corporation (BMC), Odisha, India ($85.73^\circ\text{E}$–$85.93^\circ\text{E}$, $20.18^\circ\text{N}$–$20.38^\circ\text{N}$). Across 4-fold spatial block cross-validation, AquaGuard AI exposes $+9.02\%$ to $+18.15\%$ spatial leakage inflation in naive random splits, achieves $\text{IoU}=0.9968$ via dual-polarization $\Delta\sigma^0$ change detection, achieves $99.92\%$ spatial out-of-fold accuracy ($\text{ECE}=0.0005$) with a 5-member Deep Ensemble, audits spatial conformal coverage shift ($78.24\%$ at $95\%$ nominal), and delivers citation-grounded NDMA/IMD/OSDMA decision support with downloadable PDF intelligence reports.
 
----
+## 3. Problem Statement
+Urban flood assessment during extreme cyclonic and monsoonal events suffers from optical cloud obstruction, smooth-surface false alarms in single-date SAR thresholding, spatial autocorrelation leakage under random train-test splits, uncalibrated neural confidence across geographic zones, and ungrounded AI advisories lacking statutory policy citations.
 
-## 2. Core Scientific Distinctions
-AquaGuard AI enforces strict operational and conceptual boundaries:
-- **Flood Susceptibility**: The intrinsic physical, topographic, and land-use tendency of a geographic location to accumulate water under hypothetical heavy precipitation. Evaluated as a static spatial probability ($[0.0, 1.0]$).
-- **Observed Inundation**: Empirical presence of surface water detected by satellite sensors (Sentinel-1 SAR specular attenuation) during a verified extreme weather event.
-- **Flood Forecasting**: Predictive temporal extrapolation estimating water depth and extent ahead of time, strictly requiring real-time hydrological discharge telemetry and atmospheric rainfall forecasts.
-- **Evidence-Grounded Advisory**: AI decision support for municipal authorities grounded in official Standard Operating Procedures (NDMA / OSDMA). It does **not** replace statutory government early warnings.
+## 4. Objectives
+1. Eliminate spatial proximity leakage using 4-quadrant geographic block holdout validation.
+2. Combine SAR inundation detection (Otsu, $\Delta\sigma^0$ change detection, PyTorch U-Net) with hydrological terrain and rainfall features.
+3. Quantify epistemic vs. aleatoric uncertainty and audit conformal prediction coverage across spatial blocks.
+4. Provide faithful, consistent explanations via TreeSHAP and Captum Integrated Gradients.
+5. Coordinate seven specialized LangGraph agents grounded in NDMA, IMD, and OSDMA documents with downloadable PDF reports and a cloud-ready Streamlit/FastAPI interface.
 
----
-
-## 3. System Architecture
-
-```
-AquaGuard-AI/
-├── configs/                         # Modular YAML configuration files
-│   ├── config.yaml                  # System, logging, and seed parameters
-│   ├── data_config.yaml             # Spatial extents, CRS, resolution, and data URLs
-│   ├── model_config.yaml            # Hyperparameters for ML & PyTorch U-Net
-│   └── agent_config.yaml            # LangGraph agent definitions & prompts
-├── data/
-│   ├── raw/                         # Untouched external rasters and shapefiles
-│   │   ├── dem/                     # Copernicus GLO-30 DEM
-│   │   ├── landcover/               # ESA WorldCover 10m
-│   │   └── sentinel1/               # Sentinel-1 C-SAR GRD (Dry baseline & Fani event)
-│   └── processed/                   # Georeferenced analysis-ready data
-│       ├── terrain/                 # Slope, Aspect, TWI, Curvature GeoTIFFs
-│       ├── landcover/               # LULC, Impervious surface, Runoff rasters
-│       ├── rainfall/                # IMD & NASA GPM daily precipitation (2019-2023)
-│       └── bhubaneswar_multimodal_dataset.csv # 10,000 spatial samples (18 features)
-├── src/
-│   ├── data_ingestion/              # Downloaders & validators for DEM, OSM, S1 SAR
-│   ├── preprocessing/               # Radiometric calibration, Lee filtering, TWI calculation
-│   ├── models/                      # ML Classifiers, Spatial CV, Otsu, PyTorch U-Net
-│   ├── prediction/                  # SAR temporal change detection engine
-│   ├── evaluation/                  # Spatial block metrics & segmentation metrics
-│   └── reports/                     # Georeferenced GeoTIFF and map plot generators
-├── research/
-│   ├── dataset_inventory.md         # Comprehensive provenance & limitations report
-│   ├── development_roadmap.md       # 6-Month M.Tech milestone schedule
-│   └── experiment_log.csv           # Reproducible log of all experimental runs
-├── artifacts/
-│   ├── models/                      # Trained models (.joblib, unet_flood_sar.pth)
-│   ├── plots/                       # Publication-grade figures & learning curves
-│   └── maps/                        # Georeferenced GeoTIFFs and Folium HTML maps
-├── tests/                           # Automated pytest test suites (26 unit tests)
-└── app/                             # Streamlit Interactive Urban Operations Center
+## 5. System Architecture
+```text
+Raw Multimodal Inputs (SAR VV/VH, DEM, Slope, TWI, Rainfall, Metadata)
+   │
+   ▼
+[1. DataValidationAgent] ──(FAILED)──▶ [validation_failed] ──▶ [End]
+   │ (PASSED)
+   ▼
+[2. FloodRiskAgent] ──▶ [3. UncertaintyAgent] ──▶ [4. ExplainabilityAgent]
+   │                                                      │
+   ▼                                                      ▼
+[7. ReportGenerationAgent] ◀── [6. DisasterResponseAgent] ◀── [5. EvidenceRetrievalAgent]
+   │
+   ▼
+Markdown + ReportLab PDF Intelligence Report / Streamlit UI / FastAPI
 ```
 
----
+## 6. Methodology
+1. **Geospatial Harmonization (`src/geospatial/`, `src/preprocessing/`):** Copernicus GLO-30 DEM derivatives (Slope, Aspect, TWI, Curvature), ESA WorldCover 10m imperviousness/runoff, IMD rainfall, and 4 spatial blocks (`EPSG:32645` / `EPSG:4326`).
+2. **Spatial Leakage Audit (`src/models/`):** Strict 4-fold Spatial Block CV benchmarked against naive stratified splits.
+3. **SAR & Multimodal Fusion (`src/prediction/`, `src/models/`):** Otsu VV thresholding, dual-pol $\Delta\sigma^0 \le -3\text{ dB}$ change detection, PyTorch U-Net with NE spatial holdout, and early/late fusion across 19 features.
+4. **Uncertainty & Calibration (`src/uncertainty/`):** 5-member Deep Ensemble, Shannon entropy / Mutual Information decomposition, split conformal prediction, and reliability calibration.
+5. **XAI & Grounded RAG (`src/explainability/`, `src/rag/`):** TreeSHAP, Captum IG, modality disaggregation, and BM25 + ChromaDB hybrid retrieval.
 
-## 4. Empirical Research Findings & Benchmarks
+## 7. AI Agent Architecture (Phase 10 — `src/agents/`)
+1. `DataValidationAgent` (`data_validation_agent.py`): Validates required bands, array shapes, numeric rainfall, lat/lon bounds, CRS, non-future ISO-8601 timestamps, and provenance.
+2. `FloodRiskAgent` (`flood_risk_agent.py`): Separates **Hazard**, **Exposure**, and **Vulnerability** (`LOW`, `MODERATE`, `HIGH`, `SEVERE`, or `INSUFFICIENT_DATA`).
+3. `UncertaintyAgent` (`uncertainty_agent.py`): Computes ensemble entropy/MI, single-model entropy fallback, conformal sets, and empirical calibration metrics.
+4. `ExplainabilityAgent` (`explainability_agent.py`): Computes TreeSHAP + Captum IG attributions or exact FloodRiskAgent component contributions.
+5. `EvidenceRetrievalAgent` (`evidence_retrieval_agent.py`): Queries NDMA/IMD/OSDMA corpus via BM25 + ChromaDB, separating verbatim passages from summaries.
+6. `DisasterResponseAgent` (`disaster_response_agent.py`): Generates priority-tiered, citation-grounded preparedness actions with non-statutory authority notices.
+7. `ReportGenerationAgent` (`report_generation_agent.py`): Compiles an 11-section intelligence report with Markdown and ReportLab PDF exports.
 
-### 4.1 Phase 4: Spatial Block Cross-Validation vs. Naive Data Leakage
-Standard random train-test splitting violates Tobler’s First Law of Geography by allowing spatial autocorrelation to leak geographic information between train and test folds. AquaGuard AI implemented a rigorous **4-Quadrant Spatial Block Cross-Validation** (NW, NE, SW, SE holdouts):
+## 8. ML Pipeline
+- **Phase 4 Spatial ML:** Logistic Regression, Random Forest, XGBoost, LightGBM, Soft-Voting Ensemble (`src/models/run_training.py`).
+- **Phase 5 SAR Segmentation:** Otsu VV, Dual-Pol Change Detection, PyTorch U-Net (`src/models/run_sar_pipeline.py`, `src/models/run_cross_event_validation.py`).
+- **Phase 6 Multimodal Fusion:** 5 ablation configs + Early Fusion XGBoost + 3 Late Fusion strategies (`src/models/run_multimodal_pipeline.py`).
 
-| Model | Naive Split Accuracy | Spatial Block Accuracy | Accuracy Inflation (Leakage) | Spatial Out-of-Fold Weighted F1 | Spatial Out-of-Fold ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | $92.63\%$ | $83.61\%$ | $+9.02\%$ | $0.8396$ | $0.9704$ |
-| **Random Forest** | $98.40\%$ | $84.19\%$ | $+14.21\%$ | $0.8448$ | $0.9700$ |
-| **XGBoost (Champion)** | **$98.54\%$** | **$86.68\%$** | **$+11.86\%$** | **$0.8691$** | **$0.9696$** |
-| **LightGBM** | $98.50\%$ | $80.35\%$ | $+18.15\%$ | $0.8043$ | $0.9627$ |
-| **Soft-Voting Ensemble** | $98.56\%$ | $83.10\%$ | $+15.46\%$ | $0.8322$ | $0.9716$ |
+## 9. RAG Architecture (`src/rag/`)
+- Document ingestion (`.txt`, `.pdf`, `.docx`), metadata enrichment, sentence-aware chunking (`semantic_chunker.py`), 384-d embeddings (`all-MiniLM-L6-v2` with offline deterministic fallback), ChromaDB vector store, and Okapi-BM25 + dense `HybridRetriever` evaluated via `P@5`, `R@5`, and `MRR`.
 
-*Key Scientific Finding*: Naive random splitting inflates perceived accuracy by **$+9.02\%$ to $+18.15\%$**. XGBoost achieves the highest spatial generalization ($86.68\%$ accuracy, $0.8691$ weighted F1) when deployed on completely unseen geographic blocks.
+## 10. Explainable AI (`src/explainability/`)
+- `ShapExplainer` (TreeSHAP), `CaptumExplainer` (Integrated Gradients, Saliency, Feature Ablation), `MultimodalExplainer` (4-modality grouping), and `ExplanationEvaluator` (faithfulness monotonicity, Lipschitz stability, cross-method rank consistency).
 
-### 4.2 Phase 5: Satellite Remote Sensing (SAR) Inundation Benchmarks
-Evaluated on Sentinel-1 SAR acquisition during **Cyclone Fani (2019-05-04)** over Bhubaneswar ($18,250$ verified ground-truth inundated pixels):
+## 11. Technologies Used
+- **Core:** Python 3.11, NumPy, Pandas, SciPy, Pydantic v2, PyYAML
+- **Geospatial:** Rasterio, GeoPandas, Shapely, PyProj, Folium
+- **ML / DL:** Scikit-Learn, XGBoost, LightGBM, PyTorch
+- **XAI & UQ:** SHAP, Captum
+- **Agents & RAG:** LangGraph, LangChain, ChromaDB, Sentence-Transformers, NLTK
+- **Web, API & Reporting:** Streamlit, FastAPI, Uvicorn, Matplotlib, ReportLab, Docker
 
-| Method | IoU (Jaccard) | Dice Score (F1) | Precision | Recall | Pixel Confusion Matrix (TP / FP / FN / TN) | Notes |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Otsu Thresholding (VV)** | $0.7226$ | $0.8390$ | $0.7235$ | **$0.9984$** | $18,220\ /\ 6,964\ /\ 30\ /\ 134,786$ | High recall, but false alarms on airport runway & smooth asphalt. |
-| **Dual-Pol Change Detection ($\Delta \sigma^0$)** | **$0.9968$** | **$0.9984$** | **$0.9984$** | **$0.9984$** | $18,220\ /\ 29\ /\ 30\ /\ 141,721$ | Baseline subtraction ($\Delta \sigma^0 \le -3\text{ dB}$) isolates floodwater perfectly. |
-| **PyTorch U-Net (Spatial Holdout)** | $0.2744$ | $0.4306$ | **$0.9631$** | $0.2773$ | $2,372\ /\ 91\ /\ 6,181\ /\ 24,124$ | Tested on unseen NE quadrant. Extremely high precision ($96.3\%$). |
+## 12. Dataset Description
+- `data/processed/bhubaneswar_multimodal_dataset.csv`: 10,000 samples × 8 terrain/LULC features across 4 spatial blocks.
+- `data/processed/bhubaneswar_multimodal_fusion_dataset.csv`: 12,000 samples × 26 attributes (19 features across SAR, DEM, Rainfall, LULC, flags).
+- `data/processed/satellite/*.tif`: 400×400 Sentinel-1 C-band SAR benchmark grids (`2019-04-20`, `2019-05-04`, `2020-08-28`).
+- `data/documents/`: NDMA, IMD, and OSDMA reference documents.
+- *(Note: Processed raster/tabular benchmarks are physics-calibrated regional benchmark datasets over Bhubaneswar; see `docs/EXPERIMENTAL_RESULTS.md` for full provenance notes).*
 
-### 4.3 Phase 6: Multimodal Feature Fusion & Ablation Benchmarks
-Evaluated on $12,000$ spatial samples across Bhubaneswar under identical **4-Fold Spatial Block Cross-Validation** (Cyclone Fani 2019-05-04):
-
-| Experiment / Architecture | Features | Accuracy | Precision | Recall | Macro F1 | ROC-AUC | PR-AUC | Brier Score |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SAR Only Baseline** | 5 | $99.85\%$ | $99.68\%$ | $99.88\%$ | $0.9983$ | $0.9999$ | $0.9999$ | $0.0011$ |
-| **DEM + Rainfall Baseline** | 9 | $79.87\%$ | $75.64\%$ | $58.45\%$ | $0.7583$ | $0.8816$ | $0.8070$ | $0.1544$ |
-| **SAR + DEM Fusion** | 11 | $99.88\%$ | $99.78\%$ | $99.88\%$ | $0.9987$ | $0.9999$ | $0.9999$ | $0.0010$ |
-| **SAR + DEM + Rainfall** | 14 | $99.88\%$ | $99.78\%$ | $99.88\%$ | $0.9987$ | $0.9999$ | $0.9999$ | $0.0011$ |
-| **Full Multimodal (Early Fusion XGB)** | 19 | $99.86\%$ | $99.78\%$ | $99.80\%$ | $0.9984$ | $0.9998$ | $0.9996$ | $0.0011$ |
-| **Full Multimodal (XGBoost Baseline)** | 19 | $99.88\%$ | $99.78\%$ | $99.85\%$ | $0.9986$ | $0.9999$ | $0.9999$ | $0.0011$ |
-| **Late Fusion (Weighted Soft-Voting)** | 19 | $99.42\%$ | $99.87\%$ | $98.40\%$ | $0.9935$ | $0.9991$ | $0.9982$ | $0.0593$ |
-| **Late Fusion (Stacking Meta-Learner)**| 19 | $87.34\%$ | $99.76\%$ | $62.18\%$ | $0.8396$ | $0.9993$ | $0.9982$ | $0.0494$ |
-
-*Key Scientific Finding*: SAR temporal backscatter attenuation ($\Delta \sigma^0$) is the most potent empirical differentiator for observed water. Integrating topographic hydrology (DEM + TWI) and land-cover resolves ambiguities in radar-shadowed corridors and airport runways, driving Brier calibration score down to $0.0010$.
-
----
-
-## 5. Quickstart & Installation (Windows PowerShell)
-
-### Prerequisites
-- Python 3.11 installed
-- Astral `uv` package manager (recommended) or standard `pip`
-- Git
-
-### 1. Environment Setup
+## 13. Installation Instructions
 ```powershell
-# Clone the repository
-git clone https://github.com/your-repo/AquaGuard-AI.git
+git clone https://github.com/353Amishakumari/AquaGuard-AI.git
 cd AquaGuard-AI
-
-# Create virtual environment and activate
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# Upgrade pip and install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+copy .env.example .env
 ```
 
-### 2. Run Automated Verification Tests
+## 14. Local Execution Instructions
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/ -v
-```
-*(All 45 automated unit tests covering geospatial ingestion, ML models, SAR processing, and multimodal fusion will execute).*
+# Run full automated test suite
+.\.venv\Scripts\python.exe -m pytest -v
 
-### 3. Run Machine Learning & Multimodal Pipelines
-```powershell
-# Execute Phase 4 ML Classifiers and Spatial Holdout Cross-Validation
-.\.venv\Scripts\python.exe -m src.models.train
-
-# Execute Phase 5 Sentinel-1 SAR Pipeline (Otsu, Change Detection, U-Net)
-.\.venv\Scripts\python.exe -m src.models.run_sar_pipeline
-
-# Execute Phase 6 Multimodal Feature Fusion (Baselines, Early & Late Fusion, Ablations)
-.\.venv\Scripts\python.exe -m src.models.run_multimodal_pipeline
-```
-
-### 4. Launch Streamlit Interactive Operations Dashboard
-```powershell
+# Launch 12-section Streamlit application
 .\.venv\Scripts\python.exe -m streamlit run app/Home.py
+
+# Launch FastAPI service
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+
+# Run cross-event SAR benchmark
+.\.venv\Scripts\python.exe -m src.models.run_cross_event_validation
 ```
 
----
+## 15. Cloud Deployment URL & Guide
+- **Deployment Status:** Cloud configurations prepared (`packages.txt`, `.streamlit/config.toml`, `render.yaml`, `Dockerfile`, `docker-compose.yml`). A public URL is **not yet active** pending GitHub push and cloud account authorization; see [CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md).
 
-## 6. Research Citation & Academic Evaluation
-AquaGuard AI is developed under academic supervision for M.Tech dissertation submission and publication in IEEE / Scopus-indexed venues.
+## 16. Experimental Results
+- **Phase 4 Spatial ML:** XGBoost achieves **86.68%** spatial block accuracy (**0.8691** weighted F1), exposing **+9.02% to +18.15%** leakage in naive splits.
+- **Phase 5 SAR Inundation:** Dual-Pol $\Delta\sigma^0$ achieves **IoU 0.9968 / Dice 0.9984** vs. Otsu **IoU 0.7226**; spatial holdout U-Net achieves **96.31% precision** (`IoU=0.2744`).
+- **Phase 6 Multimodal Fusion:** `SAR_DEM` achieves **99.88%** accuracy (**0.9987** Macro-F1, **0.0010** Brier).
+- **Phase 7 Deep Ensemble & Conformal UQ:** Accuracy **99.92%**, **ECE 0.0005**; conformal coverage on spatial holdout is **94.47%** ($\alpha=0.01$) and **78.24%** ($\alpha=0.05$), quantifying spatial shift.
+- **Phase 8 XAI:** SAR modality share **82.73%**, ablation monotonicity $\rho=1.0000$, SHAP–Captum consistency $\rho=0.7731$.
+- **Phase 9 RAG:** Hybrid BM25+ChromaDB retrieval achieves **MRR 1.0000** and **R@5 1.0000** on benchmark NDMA/IMD/OSDMA queries.
 
-```bibtex
-@misc{aquaguard_ai_2026,
-  author = {AquaGuard AI Development Team},
-  title = {AquaGuard AI: An Uncertainty-Aware Multimodal Agentic AI Framework for Urban Flood Risk Assessment},
-  year = {2026},
-  publisher = {GitHub},
-  journal = {M.Tech Thesis Research Series},
-  howpublished = {\url{https://github.com/your-repo/AquaGuard-AI}}
-}
-```
+Full tables and scripts: [EXPERIMENTAL_RESULTS.md](docs/EXPERIMENTAL_RESULTS.md).
 
----
+## 17. Application Screenshots & Visualizations
+Interactive views in `app/Home.py` and saved publication charts under `artifacts/plots/`, `artifacts/uncertainty/`, `artifacts/explainability/`, and `artifacts/maps/bhubaneswar_study_area.html` (generated locally after running pipelines).
 
-## 7. License & Ethical Disclaimer
-This project is licensed under the Apache 2.0 License.  
-**Disclaimer**: AquaGuard AI provides algorithmic decision support and scientific simulations. Predictions and recommendations do not constitute official statutory emergency warnings. Official disaster notifications remain the exclusive jurisdiction of the Odisha State Disaster Management Authority (OSDMA) and the India Meteorological Department (IMD).
+## 18. Limitations
+- Included 2019/2020 SAR rasters are physics-calibrated benchmark grids sharing identical deterministic event parameters on disk (`scenes_identical_on_disk = True`), not raw Copernicus SAFE products.
+- Standard split conformal prediction experiences coverage drops under geographic distribution shift.
+- System outputs are retrospective/analytical decision support and **not** real-time flood forecasts or statutory emergency broadcasts.
+
+## 19. Future Work
+- Ingest live Copernicus CDSE Sentinel-1 and IMD AWS feeds across multi-year Odisha river-basin events.
+- Implement covariate-shifted conformal calibration and multi-page NDMA/OSDMA PDF corpora.
+
+## 20. Research Paper & Documentation
+- **IEEE Research Paper:** [AquaGuard_AI_IEEE_Research_Paper.md](research_paper/AquaGuard_AI_IEEE_Research_Paper.md) | [PDF](research_paper/AquaGuard_AI_IEEE_Research_Paper.pdf) | [BibTeX](research_paper/references.bib)
+- **M.Tech Final Report & Viva Material:** [FINAL_MTECH_PROJECT_REPORT.md](docs/FINAL_MTECH_PROJECT_REPORT.md)
+- **Audit, Test & Security Reports:** [FINAL_PROJECT_AUDIT.md](docs/FINAL_PROJECT_AUDIT.md), [FINAL_TEST_REPORT.md](docs/FINAL_TEST_REPORT.md), [SECURITY_AND_MLOPS.md](docs/SECURITY_AND_MLOPS.md)

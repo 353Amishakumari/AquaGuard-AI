@@ -1,0 +1,60 @@
+# AquaGuard AI — Cloud Deployment Guide (Phase 8)
+
+**Target Repository:** `https://github.com/353Amishakumari/AquaGuard-AI`  
+**Recommended Platforms:** Streamlit Community Cloud (Primary) or Render (Docker / Web Service)  
+**Verified Public URL:** *Not yet deployed — requires user cloud account authorization & GitHub push.*
+
+---
+
+## 1. Deployment Architecture & Readiness Files Created
+
+| File | Purpose |
+| :--- | :--- |
+| `.streamlit/config.toml` | Headless server configuration, XSRF protection, 25 MB upload limit, custom ocean theme |
+| `packages.txt` | Debian `apt` packages (`gdal-bin`, `libgdal-dev`, `libspatialindex-dev`) required by `rasterio` and `geopandas` on Streamlit Community Cloud |
+| `requirements.txt` | Python 3.11 dependencies including `langgraph>=0.0.20`, `reportlab`, `chromadb`, `streamlit`, `torch` |
+| `render.yaml` | One-click Render Blueprint (`PYTHON_VERSION=3.11.9`, Streamlit web service) |
+| `Dockerfile` & `docker-compose.yml` | Multi-service container setup (Streamlit UI `:8501` + FastAPI `:8000`) |
+
+---
+
+## 2. Key Cloud Resource & Artifact Considerations
+
+1. **Repository Size & `.gitignore`:**
+   - Binary model weights (`*.pth`, `*.pt`, `*.joblib`, `*.pkl`), large `data/processed/*` rasters, `.venv/`, `.env`, `.streamlit/secrets.toml`, `artifacts/rag/`, `artifacts/chroma_db/`, `artifacts/explainability/uncertainty/` duplicates, and `backup_before_phase9_fixes/` are excluded from Git.
+   - Lightweight JSON metrics (`artifacts/models/*.json`, `artifacts/uncertainty/*.json`, `artifacts/explainability/*.json`), the interactive map (`artifacts/maps/bhubaneswar_study_area.html`), and PNG charts (`artifacts/plots/*.png`) are tracked so Sections 1–7 of `app/Home.py` render immediately on Streamlit Community Cloud (~`6.95 MB` total tracked workspace footprint).
+   - `app/Home.py` is designed for **cloud-resilient degradation**: if any artifact JSON/PNG/GeoTIFF is absent, interactive SAR uploaders, **DEMO DATA** multi-agent workflows, the NDMA/IMD/OSDMA RAG chatbot, and PDF report generation continue executing cleanly in memory.
+2. **ChromaDB Persistence & Offline Embeddings in Cloud Containers:**
+   - `src/rag/vector_store.py` uses an in-memory `chromadb.Client()` seeded on demand from `data/documents/`, avoiding ephemeral filesystem lock errors on Streamlit Cloud / Render containers.
+   - `src/rag/embedding_manager.py` automatically detects Streamlit Community Cloud (`/mount/src`) or `AQUAGUARD_OFFLINE_EMBEDDINGS=1` and switches to lightweight zero-download deterministic 384-d embeddings blended with Okapi-BM25 in `HybridRetriever`, preventing PyTorch/HuggingFace RAM spikes on 1 GB cloud workers. Set `AQUAGUARD_USE_HF_EMBEDDINGS = "1"` in Streamlit Secrets only if running on a larger memory tier.
+   - `src/rag/semantic_chunker.py` uses NLTK sentence tokenization with automatic offline regex fallback (`_split_sentences`), ensuring zero startup crashes if NLTK `punkt` corpora are absent.
+
+---
+
+## 3. Option A — Deploy on Streamlit Community Cloud (Recommended)
+
+1. Push the finalized branch to `https://github.com/353Amishakumari/AquaGuard-AI` (after explicit user approval).
+2. Sign in to [share.streamlit.io](https://share.streamlit.io/) with your GitHub account.
+3. Click **Create app** → select repository `353Amishakumari/AquaGuard-AI`, branch `main`, and main file path:
+   ```text
+   app/Home.py
+   ```
+4. Under **Advanced settings**, select **Python 3.11** (required to match `requirements.txt` constraints).
+5. (Optional) Add any external API keys under **Secrets** (not required for offline RAG/LangGraph/PDF execution).
+6. Click **Deploy**. Streamlit Cloud automatically installs `packages.txt` + `requirements.txt` and exposes a public HTTPS URL (`https://<app-name>.streamlit.app`).
+
+---
+
+## 4. Option B — Deploy on Render (Blueprint via `render.yaml`)
+
+- **Build Command:** `pip install --upgrade pip && pip install -r requirements.txt`
+- **Start Command:** `streamlit run app/Home.py --server.port $PORT --server.address 0.0.0.0`
+- **Environment Variables:** `PYTHON_VERSION=3.11.9`, `ENVIRONMENT=production`, `LOG_LEVEL=INFO`
+- **Note on `rasterio` / GDAL:** If native pip wheels lack system GDAL on Render native Python, switch the Render service runtime from `python` to `docker` using the included `Dockerfile`.
+
+---
+
+## 5. Troubleshooting
+
+- **Build timeout on `torch` / `sentence-transformers`:** On free-tier 512 MB RAM instances, PyTorch + SentenceTransformers can exceed memory during model weights download. Keep `auto_build_index` using lightweight local documents (`data/documents/`) and `weights_only=True` / CPU mode.
+- **`ImportError: libgdal.so`:** Confirm `packages.txt` (Streamlit Cloud) or `Dockerfile` (`libgdal-dev`) is active.

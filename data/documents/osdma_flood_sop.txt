@@ -1,0 +1,7 @@
+Odisha State Disaster Management Authority (OSDMA)
+Urban Flood and Cyclone Preparedness Standard Operating Procedures (SOP).
+Published 2023-05-01.
+1. Pre-Monsoon Preparedness: Bhubaneswar Municipal Corporation (BMC) and Drainage Divisions inspect primary stormwater channels including Gangua Nallah, Kuakhai, and Daya outfalls, clearing silt and solid waste chokepoints prior to monsoon onset.
+2. Early Warning & Dissemination: Upon receiving India Meteorological Department (IMD) Heavy (>64.5 mm/24h) or Very Heavy (>115.5 mm/24h) rainfall bulletins, the State Emergency Operations Centre (SEOC) and District Emergency Operations Centre (DEOC) issue official advisories.
+3. Immediate Response for High/Severe Waterlogging: Deploy mobile dewatering pumps to chronic waterlogging pockets, verify power isolation near submerged feeders, restrict traffic across flooded underpasses, and verify readiness of cyclone/flood shelters with drinking water and medical supplies.
+4. Authority Escalation: Mandatory evacuation orders and statutory relief operations are issued solely by authorized District Collectors, BMC Commissioners, and OSDMA officials.

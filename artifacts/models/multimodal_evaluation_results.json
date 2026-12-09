@@ -1,0 +1,613 @@
+{
+  "phase": "Phase 6 \u2014 Multimodal Feature Fusion",
+  "event": "Cyclone Fani (2019-05-04)",
+  "study_area": "Bhubaneswar Municipal Corporation, Odisha",
+  "sensor": "Sentinel-1 C-Band SAR (IW GRD) + Copernicus DEM + ESA WorldCover + IMD Rainfall",
+  "target_label_provenance": "Sentinel-1 dual-pol change detection (Delta sigma0 <= -3 dB). NOT model-generated. Verified against 18,250 SAR flood pixels.",
+  "spatial_validation": "4-Fold Spatial Block CV (NW/NE/SW/SE geographic holdouts)",
+  "random_seed": 42,
+  "timestamp": "2026-11-18T13:56:13.619763",
+  "experiments": {
+    "SAR_only": {
+      "experiment": "SAR_only",
+      "n_features": 5,
+      "n_samples": 12000,
+      "accuracy": 0.9985,
+      "precision": 0.9968,
+      "recall": 0.9988,
+      "f1_macro": 0.9983,
+      "f1_weighted": 0.9985,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9999,
+      "brier_score": 0.0011,
+      "confusion_matrix": {
+        "tn": 7987,
+        "fp": 13,
+        "fn": 5,
+        "tp": 3995
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.9987,
+          "precision": 0.9981,
+          "recall": 1.0,
+          "f1_macro": 0.9985,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995,
+          "precision": 0.9932,
+          "recall": 1.0,
+          "f1_macro": 0.9982,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9978,
+          "precision": 0.9911,
+          "recall": 0.9824,
+          "f1_macro": 0.9928,
+          "roc_auc": 1.0,
+          "pr_auc": 0.9997
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.998,
+          "precision": 0.9905,
+          "recall": 0.9976,
+          "f1_macro": 0.9964,
+          "roc_auc": 0.9997,
+          "pr_auc": 0.999
+        }
+      ],
+      "features_used": [
+        "sar_event_vv_db",
+        "sar_event_vh_db",
+        "sar_delta_vv_db",
+        "sar_pol_ratio_event_db",
+        "flag_permanent_water"
+      ]
+    },
+    "DEM_Rainfall": {
+      "experiment": "DEM_Rainfall",
+      "n_features": 9,
+      "n_samples": 12000,
+      "accuracy": 0.7987,
+      "precision": 0.7564,
+      "recall": 0.5845,
+      "f1_macro": 0.7583,
+      "f1_weighted": 0.7913,
+      "roc_auc": 0.8816,
+      "pr_auc": 0.807,
+      "brier_score": 0.1544,
+      "confusion_matrix": {
+        "tn": 7247,
+        "fp": 753,
+        "fn": 1662,
+        "tp": 2338
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.6367,
+          "precision": 0.8632,
+          "recall": 0.5667,
+          "f1_macro": 0.6283,
+          "roc_auc": 0.7797,
+          "pr_auc": 0.8825
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.8093,
+          "precision": 0.2542,
+          "recall": 0.9384,
+          "f1_macro": 0.6433,
+          "roc_auc": 0.9744,
+          "pr_auc": 0.8486
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9507,
+          "precision": 0.7411,
+          "recall": 0.6432,
+          "f1_macro": 0.8309,
+          "roc_auc": 0.8687,
+          "pr_auc": 0.719
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9239,
+          "precision": 0.9518,
+          "recall": 0.5656,
+          "f1_macro": 0.8329,
+          "roc_auc": 0.9874,
+          "pr_auc": 0.9235
+        }
+      ],
+      "features_used": [
+        "elevation_m",
+        "slope_deg",
+        "aspect_deg",
+        "topographic_wetness_index",
+        "curvature",
+        "distance_to_drainage_m",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "antecedent_precipitation_index_7d"
+      ]
+    },
+    "SAR_DEM": {
+      "experiment": "SAR_DEM",
+      "n_features": 11,
+      "n_samples": 12000,
+      "accuracy": 0.9988,
+      "precision": 0.9978,
+      "recall": 0.9988,
+      "f1_macro": 0.9987,
+      "f1_weighted": 0.9988,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9999,
+      "brier_score": 0.001,
+      "confusion_matrix": {
+        "tn": 7991,
+        "fp": 9,
+        "fn": 5,
+        "tp": 3995
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.9989,
+          "precision": 0.9984,
+          "recall": 1.0,
+          "f1_macro": 0.9987,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995,
+          "precision": 0.9932,
+          "recall": 1.0,
+          "f1_macro": 0.9982,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981,
+          "precision": 0.9955,
+          "recall": 0.9824,
+          "f1_macro": 0.9939,
+          "roc_auc": 1.0,
+          "pr_auc": 0.9997
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9988,
+          "precision": 0.9952,
+          "recall": 0.9976,
+          "f1_macro": 0.9979,
+          "roc_auc": 0.9996,
+          "pr_auc": 0.9989
+        }
+      ],
+      "features_used": [
+        "sar_event_vv_db",
+        "sar_event_vh_db",
+        "sar_delta_vv_db",
+        "sar_pol_ratio_event_db",
+        "flag_permanent_water",
+        "elevation_m",
+        "slope_deg",
+        "aspect_deg",
+        "topographic_wetness_index",
+        "curvature",
+        "distance_to_drainage_m"
+      ]
+    },
+    "SAR_DEM_Rainfall": {
+      "experiment": "SAR_DEM_Rainfall",
+      "n_features": 14,
+      "n_samples": 12000,
+      "accuracy": 0.9988,
+      "precision": 0.9978,
+      "recall": 0.9988,
+      "f1_macro": 0.9987,
+      "f1_weighted": 0.9988,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9999,
+      "brier_score": 0.0011,
+      "confusion_matrix": {
+        "tn": 7991,
+        "fp": 9,
+        "fn": 5,
+        "tp": 3995
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.9989,
+          "precision": 0.9984,
+          "recall": 1.0,
+          "f1_macro": 0.9987,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995,
+          "precision": 0.9932,
+          "recall": 1.0,
+          "f1_macro": 0.9982,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981,
+          "precision": 0.9955,
+          "recall": 0.9824,
+          "f1_macro": 0.9939,
+          "roc_auc": 1.0,
+          "pr_auc": 0.9996
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9988,
+          "precision": 0.9952,
+          "recall": 0.9976,
+          "f1_macro": 0.9979,
+          "roc_auc": 0.9995,
+          "pr_auc": 0.9988
+        }
+      ],
+      "features_used": [
+        "sar_event_vv_db",
+        "sar_event_vh_db",
+        "sar_delta_vv_db",
+        "sar_pol_ratio_event_db",
+        "flag_permanent_water",
+        "elevation_m",
+        "slope_deg",
+        "aspect_deg",
+        "topographic_wetness_index",
+        "curvature",
+        "distance_to_drainage_m",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "antecedent_precipitation_index_7d"
+      ]
+    },
+    "Full_Multimodal": {
+      "experiment": "Full_Multimodal",
+      "n_features": 19,
+      "n_samples": 12000,
+      "accuracy": 0.9988,
+      "precision": 0.9978,
+      "recall": 0.9985,
+      "f1_macro": 0.9986,
+      "f1_weighted": 0.9988,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9999,
+      "brier_score": 0.0011,
+      "confusion_matrix": {
+        "tn": 7991,
+        "fp": 9,
+        "fn": 6,
+        "tp": 3994
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.9987,
+          "precision": 0.9984,
+          "recall": 0.9997,
+          "f1_macro": 0.9985,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995,
+          "precision": 0.9932,
+          "recall": 1.0,
+          "f1_macro": 0.9982,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981,
+          "precision": 0.9955,
+          "recall": 0.9824,
+          "f1_macro": 0.9939,
+          "roc_auc": 1.0,
+          "pr_auc": 0.9996
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9988,
+          "precision": 0.9952,
+          "recall": 0.9976,
+          "f1_macro": 0.9979,
+          "roc_auc": 0.9989,
+          "pr_auc": 0.9983
+        }
+      ],
+      "features_used": [
+        "sar_event_vv_db",
+        "sar_event_vh_db",
+        "sar_delta_vv_db",
+        "sar_pol_ratio_event_db",
+        "flag_permanent_water",
+        "elevation_m",
+        "slope_deg",
+        "aspect_deg",
+        "topographic_wetness_index",
+        "curvature",
+        "distance_to_drainage_m",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "antecedent_precipitation_index_7d",
+        "landcover_class",
+        "impervious_fraction",
+        "runoff_coefficient",
+        "flag_urban_canyon",
+        "flag_steep_slope"
+      ]
+    },
+    "EarlyFusion_XGBoost": {
+      "fusion_type": "early_fusion",
+      "model_type": "xgboost",
+      "overall_accuracy": 0.9986,
+      "overall_precision": 0.9978,
+      "overall_recall": 0.998,
+      "overall_f1_macro": 0.9984,
+      "overall_f1_weighted": 0.9986,
+      "overall_roc_auc": 0.9998,
+      "overall_pr_auc": 0.9996,
+      "brier_score": 0.0011,
+      "confusion_matrix": {
+        "tn": 7991,
+        "fp": 9,
+        "fn": 8,
+        "tp": 3992
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.9982680233816843,
+          "precision": 0.9984423676012462,
+          "recall": 0.9990648379052369,
+          "macro_f1": 0.9979583131662059,
+          "roc_auc": 0.9999885120649828,
+          "pr_auc": 0.9999949426898659
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995359628770302,
+          "precision": 0.9931972789115646,
+          "recall": 1.0,
+          "macro_f1": 0.9981690443601043,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981315396113603,
+          "precision": 0.9955357142857143,
+          "recall": 0.9823788546255506,
+          "macro_f1": 0.9939466627698497,
+          "roc_auc": 0.9999622249843954,
+          "pr_auc": 0.9995828807777392
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9988235294117647,
+          "precision": 0.9952380952380953,
+          "recall": 0.9976133651551312,
+          "macro_f1": 0.9978601272902582,
+          "roc_auc": 0.9989942758842364,
+          "pr_auc": 0.9983624565010629
+        }
+      ],
+      "features_used": [
+        "sar_event_vv_db",
+        "sar_event_vh_db",
+        "sar_delta_vv_db",
+        "sar_pol_ratio_event_db",
+        "flag_permanent_water",
+        "elevation_m",
+        "slope_deg",
+        "aspect_deg",
+        "topographic_wetness_index",
+        "curvature",
+        "distance_to_drainage_m",
+        "rainfall_1day_mm",
+        "rainfall_3day_mm",
+        "antecedent_precipitation_index_7d",
+        "landcover_class",
+        "impervious_fraction",
+        "runoff_coefficient",
+        "flag_urban_canyon",
+        "flag_steep_slope"
+      ]
+    },
+    "LateFusion_SoftVoting": {
+      "fusion_type": "late_fusion",
+      "strategy": "soft_voting",
+      "overall_accuracy": 0.8016,
+      "overall_precision": 0.9982,
+      "overall_recall": 0.4055,
+      "overall_f1_macro": 0.7236,
+      "overall_f1_weighted": 0.7725,
+      "overall_roc_auc": 0.9918,
+      "overall_pr_auc": 0.9802,
+      "brier_score": 0.1091,
+      "confusion_matrix": {
+        "tn": 7997,
+        "fp": 3,
+        "fn": 2378,
+        "tp": 1622
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.5113660965576965,
+          "precision": 1.0,
+          "recall": 0.29644638403990026,
+          "macro_f1": 0.5064713283901328,
+          "roc_auc": 0.9937764112044482,
+          "pr_auc": 0.9961479897258925
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995359628770302,
+          "precision": 0.9931972789115646,
+          "recall": 1.0,
+          "macro_f1": 0.9981690443601043,
+          "roc_auc": 0.9999318136877203,
+          "pr_auc": 0.9990019783340048
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9727204783258595,
+          "precision": 0.9935897435897436,
+          "recall": 0.6828193832599119,
+          "macro_f1": 0.8973541965407459,
+          "roc_auc": 0.9897251957555273,
+          "pr_auc": 0.9791981254347593
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9803921568627451,
+          "precision": 0.9973045822102425,
+          "recall": 0.883054892601432,
+          "macro_f1": 0.9625539663426239,
+          "roc_auc": 0.9996068940260212,
+          "pr_auc": 0.9985561667251396
+        }
+      ],
+      "features_used": []
+    },
+    "LateFusion_WeightedVoting": {
+      "fusion_type": "late_fusion",
+      "strategy": "weighted_voting",
+      "overall_accuracy": 0.9942,
+      "overall_precision": 0.9987,
+      "overall_recall": 0.984,
+      "overall_f1_macro": 0.9935,
+      "overall_f1_weighted": 0.9942,
+      "overall_roc_auc": 0.9991,
+      "overall_pr_auc": 0.9982,
+      "brier_score": 0.0593,
+      "confusion_matrix": {
+        "tn": 7995,
+        "fp": 5,
+        "fn": 64,
+        "tp": 3936
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.987226672439922,
+          "precision": 1.0,
+          "recall": 0.9816084788029925,
+          "macro_f1": 0.9851199461061408,
+          "roc_auc": 0.9998851206498284,
+          "pr_auc": 0.9999506044227053
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995359628770302,
+          "precision": 0.9931972789115646,
+          "recall": 1.0,
+          "macro_f1": 0.9981690443601043,
+          "roc_auc": 0.999976134790702,
+          "pr_auc": 0.9996669829354714
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981315396113603,
+          "precision": 0.9955357142857143,
+          "recall": 0.9823788546255506,
+          "macro_f1": 0.9939466627698497,
+          "roc_auc": 0.9930475983184721,
+          "pr_auc": 0.9859017448726687
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9984313725490196,
+          "precision": 0.9928741092636579,
+          "recall": 0.9976133651551312,
+          "macro_f1": 0.9971495640509724,
+          "roc_auc": 0.9995553758641892,
+          "pr_auc": 0.9987964785339287
+        }
+      ],
+      "features_used": []
+    },
+    "LateFusion_Stacking": {
+      "fusion_type": "late_fusion",
+      "strategy": "stacking",
+      "overall_accuracy": 0.8734,
+      "overall_precision": 0.9976,
+      "overall_recall": 0.6218,
+      "overall_f1_macro": 0.8396,
+      "overall_f1_weighted": 0.8642,
+      "overall_roc_auc": 0.9993,
+      "overall_pr_auc": 0.9982,
+      "brier_score": 0.0494,
+      "confusion_matrix": {
+        "tn": 7994,
+        "fp": 6,
+        "fn": 1513,
+        "tp": 2487
+      },
+      "fold_breakdown": [
+        {
+          "test_block": "NE_BLOCK",
+          "accuracy": 0.67330591037021,
+          "precision": 0.9994121105232217,
+          "recall": 0.529925187032419,
+          "macro_f1": 0.6720130350197573,
+          "roc_auc": 0.9994030692227616,
+          "pr_auc": 0.9996199248353445
+        },
+        {
+          "test_block": "NW_BLOCK",
+          "accuracy": 0.9995359628770302,
+          "precision": 0.9931972789115646,
+          "recall": 1.0,
+          "macro_f1": 0.9981690443601043,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        {
+          "test_block": "SE_BLOCK",
+          "accuracy": 0.9981315396113603,
+          "precision": 0.9955357142857143,
+          "recall": 0.9823788546255506,
+          "macro_f1": 0.9939466627698497,
+          "roc_auc": 0.9993254461499165,
+          "pr_auc": 0.9937629429894785
+        },
+        {
+          "test_block": "SW_BLOCK",
+          "accuracy": 0.9984313725490196,
+          "precision": 0.9928741092636579,
+          "recall": 0.9976133651551312,
+          "macro_f1": 0.9971495640509724,
+          "roc_auc": 0.9994960179820784,
+          "pr_auc": 0.9987553620139951
+        }
+      ],
+      "features_used": []
+    }
+  }
+}

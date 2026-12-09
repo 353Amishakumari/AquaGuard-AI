@@ -5,6 +5,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+secrets.toml
 data/raw/*
 data/interim/*
 data/processed/*
@@ -14,9 +16,16 @@ data/external/*
 !data/processed/.gitkeep
 !data/external/.gitkeep
 artifacts/models/*
+!artifacts/models/.gitkeep
+!artifacts/models/*.json
 artifacts/plots/*
+!artifacts/plots/.gitkeep
+!artifacts/plots/*.png
 artifacts/maps/*
+!artifacts/maps/.gitkeep
+!artifacts/maps/*.html
 artifacts/reports/*
+!artifacts/reports/.gitkeep
 chroma_db/
 *.pth
 *.pt
@@ -25,4 +34,9 @@ chroma_db/
 .DS_Store
 .pytest_cache/
 artifacts/chroma_db/
+artifacts/rag/
+artifacts/explainability/uncertainty/
+backup_before_phase9_fixes/
 *.log
+*.bak
+~$*

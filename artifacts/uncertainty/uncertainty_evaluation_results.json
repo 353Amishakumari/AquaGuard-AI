@@ -1,0 +1,286 @@
+{
+  "phase": "Phase 7 \u2014 Uncertainty Quantification & Conformal Prediction",
+  "timestamp": "2026-11-18T14:33:19.851703",
+  "deep_ensemble": {
+    "model_type": "DeepEnsemble",
+    "n_members": 5,
+    "member_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "features_used": [
+      "sar_event_vv_db",
+      "sar_event_vh_db",
+      "sar_delta_vv_db",
+      "sar_pol_ratio_event_db",
+      "flag_permanent_water",
+      "elevation_m",
+      "slope_deg",
+      "aspect_deg",
+      "topographic_wetness_index",
+      "curvature",
+      "distance_to_drainage_m",
+      "rainfall_1day_mm",
+      "rainfall_3day_mm",
+      "antecedent_precipitation_index_7d",
+      "landcover_class",
+      "impervious_fraction",
+      "runoff_coefficient",
+      "flag_urban_canyon",
+      "flag_steep_slope"
+    ],
+    "n_features": 19,
+    "overall_accuracy": 0.9992,
+    "overall_precision": 0.9995,
+    "overall_recall": 0.9982,
+    "overall_f1_macro": 0.9992,
+    "overall_f1_weighted": 0.9992,
+    "overall_roc_auc": 0.9997,
+    "overall_pr_auc": 0.9996,
+    "brier_score": 0.0007,
+    "mean_predictive_variance": 4.6e-05,
+    "mean_disagreement": 0.000403,
+    "max_disagreement": 0.309589,
+    "confusion_matrix": {
+      "tn": 7998,
+      "fp": 2,
+      "fn": 7,
+      "tp": 3993
+    },
+    "fold_breakdown": [
+      {
+        "test_block": "NE_BLOCK",
+        "accuracy": 0.9996,
+        "precision": 0.9997,
+        "recall": 0.9997,
+        "macro_f1": 0.9995,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "test_block": "NW_BLOCK",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "macro_f1": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "test_block": "SE_BLOCK",
+        "accuracy": 0.9981,
+        "precision": 0.9955,
+        "recall": 0.9824,
+        "macro_f1": 0.9939,
+        "roc_auc": 0.9985,
+        "pr_auc": 0.996
+      },
+      {
+        "test_block": "SW_BLOCK",
+        "accuracy": 0.9992,
+        "precision": 1.0,
+        "recall": 0.9952,
+        "macro_f1": 0.9986,
+        "roc_auc": 0.9998,
+        "pr_auc": 0.9993
+      }
+    ],
+    "member_summaries": [
+      {
+        "member_id": 0,
+        "seed": 42,
+        "accuracy": 0.9992,
+        "f1_macro": 0.9992,
+        "roc_auc": 0.9996,
+        "brier_score": 0.0007
+      },
+      {
+        "member_id": 1,
+        "seed": 43,
+        "accuracy": 0.9991,
+        "f1_macro": 0.999,
+        "roc_auc": 0.9998,
+        "brier_score": 0.0009
+      },
+      {
+        "member_id": 2,
+        "seed": 44,
+        "accuracy": 0.999,
+        "f1_macro": 0.9989,
+        "roc_auc": 0.9997,
+        "brier_score": 0.0009
+      },
+      {
+        "member_id": 3,
+        "seed": 45,
+        "accuracy": 0.9992,
+        "f1_macro": 0.9992,
+        "roc_auc": 0.9997,
+        "brier_score": 0.0008
+      },
+      {
+        "member_id": 4,
+        "seed": 46,
+        "accuracy": 0.9993,
+        "f1_macro": 0.9992,
+        "roc_auc": 0.9997,
+        "brier_score": 0.0007
+      }
+    ]
+  },
+  "uncertainty_decomposition": {
+    "overall": {
+      "mean_total_uncertainty": 0.003435,
+      "mean_epistemic_uncertainty": 0.000309,
+      "mean_aleatoric_uncertainty": 0.003126,
+      "mean_ensemble_std": 0.000403
+    },
+    "by_class": {
+      "Dry_Land": {
+        "count": 8000,
+        "mean_total_uncertainty": 0.0035,
+        "mean_epistemic_uncertainty": 0.0003,
+        "mean_aleatoric_uncertainty": 0.0032,
+        "mean_ensemble_std": 0.0004,
+        "mean_predictive_variance": 3.5e-05
+      },
+      "Inundated": {
+        "count": 4000,
+        "mean_total_uncertainty": 0.0033,
+        "mean_epistemic_uncertainty": 0.0003,
+        "mean_aleatoric_uncertainty": 0.003,
+        "mean_ensemble_std": 0.0004,
+        "mean_predictive_variance": 6.7e-05
+      }
+    }
+  },
+  "conformal_prediction": {
+    "n_calibration": 2676,
+    "n_test": 2550,
+    "alphas_evaluated": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "results_by_alpha": {
+      "alpha_0.01": {
+        "nominal_coverage_pct": 99.0,
+        "empirical_coverage": 0.9447,
+        "coverage_gap": -0.0453,
+        "average_set_size": 0.9451,
+        "quantile_q_hat": 0.0009,
+        "threshold_p": 0.9991,
+        "set_size_distribution": {
+          "empty_0": 140,
+          "singleton_dry_1_0": 2071,
+          "singleton_flood_1_1": 339,
+          "both_uncertain_2": 0
+        }
+      },
+      "alpha_0.05": {
+        "nominal_coverage_pct": 95.0,
+        "empirical_coverage": 0.7824,
+        "coverage_gap": -0.1676,
+        "average_set_size": 0.7824,
+        "quantile_q_hat": 0.0001,
+        "threshold_p": 0.9999,
+        "set_size_distribution": {
+          "empty_0": 555,
+          "singleton_dry_1_0": 1800,
+          "singleton_flood_1_1": 195,
+          "both_uncertain_2": 0
+        }
+      },
+      "alpha_0.10": {
+        "nominal_coverage_pct": 90.0,
+        "empirical_coverage": 0.7039,
+        "coverage_gap": -0.1961,
+        "average_set_size": 0.7039,
+        "quantile_q_hat": 0.0001,
+        "threshold_p": 0.9999,
+        "set_size_distribution": {
+          "empty_0": 755,
+          "singleton_dry_1_0": 1654,
+          "singleton_flood_1_1": 141,
+          "both_uncertain_2": 0
+        }
+      }
+    }
+  },
+  "spatial_cross_conformal": {
+    "method": "spatial_cross_conformal",
+    "blocks_evaluated": [
+      "NE_BLOCK",
+      "NW_BLOCK",
+      "SE_BLOCK",
+      "SW_BLOCK"
+    ],
+    "spatial_coverage_shifts": {
+      "alpha_0.10": {
+        "cal_NE_BLOCK_test_NW_BLOCK": 0.9429,
+        "cal_NW_BLOCK_test_SE_BLOCK": 0.9679,
+        "cal_SE_BLOCK_test_SW_BLOCK": 0.7039,
+        "cal_SW_BLOCK_test_NE_BLOCK": 0.9102
+      },
+      "alpha_0.05": {
+        "cal_NE_BLOCK_test_NW_BLOCK": 0.9893,
+        "cal_NW_BLOCK_test_SE_BLOCK": 0.9757,
+        "cal_SE_BLOCK_test_SW_BLOCK": 0.7824,
+        "cal_SW_BLOCK_test_NE_BLOCK": 0.9606
+      },
+      "alpha_0.01": {
+        "cal_NE_BLOCK_test_NW_BLOCK": 1.0,
+        "cal_NW_BLOCK_test_SE_BLOCK": 0.991,
+        "cal_SE_BLOCK_test_SW_BLOCK": 0.9447,
+        "cal_SW_BLOCK_test_NE_BLOCK": 0.9859
+      }
+    }
+  },
+  "calibration_benchmarking": {
+    "DeepEnsemble": {
+      "ece": 0.0005,
+      "mce": 0.2515,
+      "brier_score": 0.0007,
+      "nll": 0.0054,
+      "bin_confidences": [
+        0.0003,
+        0.1529,
+        0.2515,
+        0.3754,
+        0.45,
+        0.55,
+        0.65,
+        0.7563,
+        0.8649,
+        0.9998
+      ],
+      "bin_accuracies": [
+        0.0008,
+        0.0,
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.9995
+      ],
+      "bin_counts": [
+        7999,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3992
+      ]
+    }
+  }
+}

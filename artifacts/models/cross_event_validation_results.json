@@ -1,0 +1,121 @@
+{
+  "experiment": "Cross_Event_Temporal_Validation_2019_vs_2020",
+  "random_seed": 42,
+  "timestamp_utc": "2026-12-07T06:54:35.016685+00:00",
+  "study_area": "Bhubaneswar Municipal Corporation, Odisha",
+  "sensor": "Sentinel-1 C-Band SAR (IW GRD calibrated benchmark grids)",
+  "scenes_identical_on_disk": true,
+  "scientific_disclosure": "In the current repository artifact set, cyclone_fani_20190504 and monsoon_peak_20200828 were generated from the same deterministic benchmark seed in Sentinel1SARProcessor; true independent cross-event generalization requires external distinct Copernicus Sentinel-1 GRD acquisitions.",
+  "events": {
+    "cyclone_fani_20190504": {
+      "acquisition_date": "2019-05-04",
+      "scene_shape": [
+        400,
+        400
+      ],
+      "target_flood_pixels": 18250,
+      "otsu_vv": {
+        "iou": 0.7226,
+        "dice_score": 0.839,
+        "precision": 0.7235,
+        "recall": 0.9984,
+        "accuracy": 0.9563,
+        "confusion_matrix": {
+          "true_positives": 18220,
+          "false_positives": 6964,
+          "false_negatives": 30,
+          "true_negatives": 134786
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 25184,
+        "threshold_db": -15.048
+      },
+      "change_detection_delta_vv": {
+        "iou": 0.9968,
+        "dice_score": 0.9984,
+        "precision": 0.9984,
+        "recall": 0.9984,
+        "accuracy": 0.9996,
+        "confusion_matrix": {
+          "true_positives": 18220,
+          "false_positives": 29,
+          "false_negatives": 30,
+          "true_negatives": 141721
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 18249
+      },
+      "unet_zero_shot_full_scene": {
+        "iou": 0.2619,
+        "dice_score": 0.4151,
+        "precision": 0.8041,
+        "recall": 0.2797,
+        "accuracy": 0.9101,
+        "confusion_matrix": {
+          "true_positives": 5105,
+          "false_positives": 1244,
+          "false_negatives": 13145,
+          "true_negatives": 140506
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 6349,
+        "checkpoint_used": "unet_flood_sar.pth"
+      }
+    },
+    "monsoon_peak_20200828": {
+      "acquisition_date": "2020-08-28",
+      "scene_shape": [
+        400,
+        400
+      ],
+      "target_flood_pixels": 18250,
+      "otsu_vv": {
+        "iou": 0.7226,
+        "dice_score": 0.839,
+        "precision": 0.7235,
+        "recall": 0.9984,
+        "accuracy": 0.9563,
+        "confusion_matrix": {
+          "true_positives": 18220,
+          "false_positives": 6964,
+          "false_negatives": 30,
+          "true_negatives": 134786
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 25184,
+        "threshold_db": -15.048
+      },
+      "change_detection_delta_vv": {
+        "iou": 0.9968,
+        "dice_score": 0.9984,
+        "precision": 0.9984,
+        "recall": 0.9984,
+        "accuracy": 0.9996,
+        "confusion_matrix": {
+          "true_positives": 18220,
+          "false_positives": 29,
+          "false_negatives": 30,
+          "true_negatives": 141721
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 18249
+      },
+      "unet_zero_shot_full_scene": {
+        "iou": 0.2619,
+        "dice_score": 0.4151,
+        "precision": 0.8041,
+        "recall": 0.2797,
+        "accuracy": 0.9101,
+        "confusion_matrix": {
+          "true_positives": 5105,
+          "false_positives": 1244,
+          "false_negatives": 13145,
+          "true_negatives": 140506
+        },
+        "target_flood_pixels": 18250,
+        "predicted_flood_pixels": 6349,
+        "checkpoint_used": "unet_flood_sar.pth"
+      }
+    }
+  }
+}

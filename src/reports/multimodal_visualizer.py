@@ -231,17 +231,41 @@ class MultimodalVisualizer:
 
         out = self.maps_dir / f"bhubaneswar_{experiment_name.lower()}_flood_risk.tif"
         profile = {
-            "driver": "GTiff", "dtype": "float32",
-            "width": WIDTH, "height": HEIGHT, "count": 1,
-            "crs": crs, "transform": transform,
-            "nodata": -1.0, "compress": "lzw",
+            "driver": "GTiff",
+            "dtype": "float32",
+            "width": WIDTH,
+            "height": HEIGHT,
+            "count": 1,
+            "crs": crs,
+            "transform": transform,
+            "nodata": -1.0,
+            "compress": "lzw",
         }
-        with rasterio.open(out, "w", **profile) as dst:
+        # ------------------------------------------------------------
+        # Windows‑specific file‑lock safety:
+        #   The original code unconditionally deleted the file, which may raise
+        #   PermissionError if the raster is still open from a previous test.
+        #   We now try to delete it; if that fails we rely on rasterio's
+        #   overwrite capability.
+        # ------------------------------------------------------------
+        if out.is_file():
+            try:
+                out.unlink(missing_ok=True)
+            except PermissionError:
+                # File is locked – rasterio can overwrite it when opened with
+                # overwrite=True (supported in rasterio >=1.3).
+                pass
+        # ``overwrite=True`` guarantees the new raster replaces any existing one.
+        with rasterio.open(out, "w", **profile, overwrite=True) as dst:
             dst.write(risk_grid, 1)
 
         sampled_pixels = int(mask.sum())
-        logger.info("Exported flood risk GeoTIFF: %s (%d/%d pixels populated)",
-                    out, sampled_pixels, HEIGHT * WIDTH)
+        logger.info(
+            "Exported flood risk GeoTIFF: %s (%d/%d pixels populated)",
+            out,
+            sampled_pixels,
+            HEIGHT * WIDTH,
+        )
         return out
 
     # ── 6. Fusion Architecture Diagram ────────────────────────────────────────

@@ -1,0 +1,228 @@
+{
+  "phase": "Phase 8 \u2014 Explainable AI (SHAP & Captum)",
+  "timestamp": "2026-11-18T17:04:10.300969",
+  "n_samples_evaluated": 1200,
+  "n_features": 19,
+  "global_shap_importance": [
+    {
+      "feature": "sar_event_vh_db",
+      "mean_abs_shap": 0.16600426106875096,
+      "relative_importance_pct": 33.38953640185719
+    },
+    {
+      "feature": "sar_delta_vv_db",
+      "mean_abs_shap": 0.1559773297445783,
+      "relative_importance_pct": 31.372753300676866
+    },
+    {
+      "feature": "sar_event_vv_db",
+      "mean_abs_shap": 0.07577216064157359,
+      "relative_importance_pct": 15.24055647548342
+    },
+    {
+      "feature": "topographic_wetness_index",
+      "mean_abs_shap": 0.026444289753326865,
+      "relative_importance_pct": 5.318915126969459
+    },
+    {
+      "feature": "slope_deg",
+      "mean_abs_shap": 0.013358521169078437,
+      "relative_importance_pct": 2.6868878303382724
+    },
+    {
+      "feature": "runoff_coefficient",
+      "mean_abs_shap": 0.012363322702754477,
+      "relative_importance_pct": 2.486716972045458
+    },
+    {
+      "feature": "elevation_m",
+      "mean_abs_shap": 0.010563605216466381,
+      "relative_importance_pct": 2.1247278752921632
+    },
+    {
+      "feature": "flag_permanent_water",
+      "mean_abs_shap": 0.009133835857898997,
+      "relative_importance_pct": 1.8371488954708297
+    },
+    {
+      "feature": "distance_to_drainage_m",
+      "mean_abs_shap": 0.007610660302123584,
+      "relative_importance_pct": 1.530782508616945
+    },
+    {
+      "feature": "impervious_fraction",
+      "mean_abs_shap": 0.005404349798505857,
+      "relative_importance_pct": 1.0870126656016843
+    },
+    {
+      "feature": "landcover_class",
+      "mean_abs_shap": 0.005307169383325821,
+      "relative_importance_pct": 1.06746612511344
+    },
+    {
+      "feature": "sar_pol_ratio_event_db",
+      "mean_abs_shap": 0.0044255212082308665,
+      "relative_importance_pct": 0.8901343888890778
+    },
+    {
+      "feature": "curvature",
+      "mean_abs_shap": 0.0030047550540576308,
+      "relative_importance_pct": 0.6043662831917964
+    },
+    {
+      "feature": "aspect_deg",
+      "mean_abs_shap": 0.0018047193277536252,
+      "relative_importance_pct": 0.36299515025224954
+    },
+    {
+      "feature": "antecedent_precipitation_index_7d",
+      "mean_abs_shap": 0.0,
+      "relative_importance_pct": 0.0
+    },
+    {
+      "feature": "rainfall_3day_mm",
+      "mean_abs_shap": 0.0,
+      "relative_importance_pct": 0.0
+    },
+    {
+      "feature": "rainfall_1day_mm",
+      "mean_abs_shap": 0.0,
+      "relative_importance_pct": 0.0
+    },
+    {
+      "feature": "flag_urban_canyon",
+      "mean_abs_shap": 0.0,
+      "relative_importance_pct": 0.0
+    },
+    {
+      "feature": "flag_steep_slope",
+      "mean_abs_shap": 0.0,
+      "relative_importance_pct": 0.0
+    }
+  ],
+  "modality_importance": [
+    {
+      "modality": "SAR_Radar",
+      "mean_abs_attribution": 0.4113131085210314,
+      "relative_share_pct": 82.73012946254362,
+      "feature_count": 5
+    },
+    {
+      "modality": "DEM_Topography",
+      "mean_abs_attribution": 0.0627865508228065,
+      "relative_share_pct": 12.6286747746863,
+      "feature_count": 6
+    },
+    {
+      "modality": "Landcover_Surface",
+      "mean_abs_attribution": 0.023074841884586063,
+      "relative_share_pct": 4.641195762769906,
+      "feature_count": 5
+    },
+    {
+      "modality": "Hydrometeorology",
+      "mean_abs_attribution": 0.0,
+      "relative_share_pct": 0.0,
+      "feature_count": 3
+    }
+  ],
+  "stratified_modality_importance": {
+    "Dry_Land": [
+      {
+        "modality": "SAR_Radar",
+        "mean_abs_attribution": 0.34717275313576046,
+        "relative_share_pct": 83.73446079664971,
+        "feature_count": 5
+      },
+      {
+        "modality": "DEM_Topography",
+        "mean_abs_attribution": 0.04983061705855759,
+        "relative_share_pct": 12.018627075066002,
+        "feature_count": 6
+      },
+      {
+        "modality": "Landcover_Surface",
+        "mean_abs_attribution": 0.017608188574625514,
+        "relative_share_pct": 4.246912128283965,
+        "feature_count": 5
+      },
+      {
+        "modality": "Hydrometeorology",
+        "mean_abs_attribution": 0.0,
+        "relative_share_pct": 0.0,
+        "feature_count": 3
+      }
+    ],
+    "Inundated": [
+      {
+        "modality": "SAR_Radar",
+        "mean_abs_attribution": 0.5358208572100868,
+        "relative_share_pct": 81.5006399170112,
+        "feature_count": 5
+      },
+      {
+        "modality": "DEM_Topography",
+        "mean_abs_attribution": 0.08793630460046611,
+        "relative_share_pct": 13.375487348871888,
+        "feature_count": 6
+      },
+      {
+        "modality": "Landcover_Surface",
+        "mean_abs_attribution": 0.03368658066274477,
+        "relative_share_pct": 5.123872734116538,
+        "feature_count": 5
+      },
+      {
+        "modality": "Hydrometeorology",
+        "mean_abs_attribution": 0.0,
+        "relative_share_pct": 0.0,
+        "feature_count": 3
+      }
+    ]
+  },
+  "faithfulness": {
+    "ablation_steps_k": [
+      1,
+      2,
+      4,
+      6,
+      10,
+      19
+    ],
+    "mean_prediction_shifts": [
+      0.07224974781274796,
+      0.33974361419677734,
+      0.3399128317832947,
+      0.33993974328041077,
+      0.3399607837200165,
+      0.3399772047996521
+    ],
+    "monotonicity_fraction": 1.0,
+    "spearman_faithfulness_rho": 1.0,
+    "is_strictly_monotonic": true
+  },
+  "consistency": {
+    "mean_sample_cosine_similarity": 0.6482500386719118,
+    "std_sample_cosine_similarity": 0.12357165921489596,
+    "mean_sample_rank_correlation": 0.7140235723190801,
+    "global_feature_rank_correlation": 0.7730690880440998
+  },
+  "stability": {
+    "noise_sigma_0.01": {
+      "mean_cosine_similarity": 0.9997557861985857,
+      "std_cosine_similarity": 0.0007593385639513661,
+      "mean_relative_attribution_shift": 0.009555061410629895
+    },
+    "noise_sigma_0.05": {
+      "mean_cosine_similarity": 0.9978265692805054,
+      "std_cosine_similarity": 0.003190047352696016,
+      "mean_relative_attribution_shift": 0.04422163664951237
+    },
+    "noise_sigma_0.10": {
+      "mean_cosine_similarity": 0.9920757328532515,
+      "std_cosine_similarity": 0.015187120570989716,
+      "mean_relative_attribution_shift": 0.074063347690905
+    }
+  },
+  "geotiff_exported": "C:\\Users\\KIIT\\Documents\\AquaGuard-AI\\artifacts\\maps\\top_explaining_modality.tif"
+}
