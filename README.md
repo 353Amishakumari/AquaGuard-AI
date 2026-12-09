@@ -110,7 +110,7 @@ copy .env.example .env
 ```
 
 ## 15. Cloud Deployment URL & Guide
-- **Deployment Status:** Cloud configurations prepared (`packages.txt`, `.streamlit/config.toml`, `render.yaml`, `Dockerfile`, `docker-compose.yml`). A public URL is **not yet active** pending GitHub push and cloud account authorization; see [CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md).
+- **Deployment Status:** Cloud configurations prepared (`packages.txt`, `.streamlit/config.toml`, `render.yaml`, `Dockerfile`, `docker-compose.yml`). A public URL is **not yet active** — deploy `app/Home.py` on Streamlit Community Cloud with **Python 3.11** selected in **Advanced settings** (not default Python 3.14); see [CLOUD_DEPLOYMENT_GUIDE.md](docs/CLOUD_DEPLOYMENT_GUIDE.md).
 
 ## 16. Experimental Results
 - **Phase 4 Spatial ML:** XGBoost achieves **86.68%** spatial block accuracy (**0.8691** weighted F1), exposing **+9.02% to +18.15%** leakage in naive splits.

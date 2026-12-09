@@ -33,15 +33,18 @@
 
 ## 3. Option A — Deploy on Streamlit Community Cloud (Recommended)
 
-1. Push the finalized branch to `https://github.com/353Amishakumari/AquaGuard-AI` (after explicit user approval).
+> [!IMPORTANT]
+> **Python 3.11 Is Mandatory on Streamlit Community Cloud:** Streamlit Community Cloud now defaults to Python 3.14 if left unchanged, which breaks `numpy<2.0.0`, `zstandard`, and `cffi` wheel resolution. You **must** choose **Python 3.11** under **Advanced settings** during app creation. If an earlier deployment failed on Python 3.14, **delete that app first** on `share.streamlit.io` and recreate it with Python 3.11.
+
+1. Push the finalized branch to `https://github.com/353Amishakumari/AquaGuard-AI`.
 2. Sign in to [share.streamlit.io](https://share.streamlit.io/) with your GitHub account.
 3. Click **Create app** → select repository `353Amishakumari/AquaGuard-AI`, branch `main`, and main file path:
    ```text
    app/Home.py
    ```
-4. Under **Advanced settings**, select **Python 3.11** (required to match `requirements.txt` constraints).
+4. Under **Advanced settings**, explicitly select **Python version: `3.11`** (mandatory; matches `.venv` `3.11.18` and prebuilt binary wheels in `requirements.txt`).
 5. (Optional) Add any external API keys under **Secrets** (not required for offline RAG/LangGraph/PDF execution).
-6. Click **Deploy**. Streamlit Cloud automatically installs `packages.txt` + `requirements.txt` and exposes a public HTTPS URL (`https://<app-name>.streamlit.app`).
+6. Click **Deploy**. Streamlit Cloud installs `packages.txt` (`gdal-bin`, `libgdal-dev`, `libspatialindex-dev`, `libffi-dev`, `pkg-config`) and binary wheels from `requirements.txt` cleanly.
 
 ---
 
