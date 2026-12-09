@@ -13,13 +13,17 @@ Scientific Boundaries:
    can distribute Shapley values across redundant features (Lundberg et al., 2020).
 """
 
+from __future__ import annotations
+
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
-import shap
 
 from src.utils.logger import setup_logger
+
+if TYPE_CHECKING:
+    import shap
 
 logger = setup_logger("explainability.shap")
 
@@ -70,6 +74,8 @@ class ShapExplainer:
 
     def _init_explainer(self) -> None:
         """Instantiate appropriate SHAP explainer with robust tree fallback."""
+        import shap
+
         if self.model_type in ["tree", "xgboost", "lightgbm", "rf", "random_forest"]:
             logger.info("Initializing shap.TreeExplainer ...")
             try:

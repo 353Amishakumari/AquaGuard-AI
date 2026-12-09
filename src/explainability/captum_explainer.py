@@ -16,13 +16,15 @@ Gradient attributions do not imply physical causality or guarantee that interven
 on feature x_j will yield predicted change in real-world flood propagation.
 """
 
-from typing import Dict, Any, List, Optional, Tuple, Union
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
 import numpy as np
-import torch
-import torch.nn as nn
-from captum.attr import IntegratedGradients, Saliency, FeatureAblation
 
 from src.utils.logger import setup_logger
+
+if TYPE_CHECKING:
+    import torch.nn as nn
 
 logger = setup_logger("explainability.captum")
 
@@ -48,6 +50,10 @@ class CaptumExplainer:
             background_data: Reference dataset for mean/median baseline.
             device: 'cpu' or 'cuda'.
         """
+        import torch
+        from captum.attr import FeatureAblation, IntegratedGradients, Saliency
+
+        self._torch = torch
         self.device = torch.device(device)
         self.model = model.to(self.device)
         self.model.eval()
@@ -85,7 +91,7 @@ class CaptumExplainer:
             deltas (optional): Convergence deltas of shape [N].
         """
         self.model.eval()
-        X_tensor = torch.tensor(X, dtype=torch.float32, device=self.device, requires_grad=True)
+        X_tensor = self._torch.tensor(X, dtype=self._torch.float32, device=self.device, requires_grad=True)
         baseline = self.baseline_tensor.expand(X_tensor.shape[0], -1)
 
         if return_convergence_delta:
@@ -103,14 +109,14 @@ class CaptumExplainer:
     def explain_saliency(self, X: np.ndarray) -> np.ndarray:
         """Compute absolute first-order input gradient attributions (Saliency)."""
         self.model.eval()
-        X_tensor = torch.tensor(X, dtype=torch.float32, device=self.device, requires_grad=True)
+        X_tensor = self._torch.tensor(X, dtype=self._torch.float32, device=self.device, requires_grad=True)
         saliency_attr = self.saliency.attribute(X_tensor, abs=True)
         return saliency_attr.detach().cpu().numpy()
 
     def explain_feature_ablation(self, X: np.ndarray) -> np.ndarray:
         """Compute perturbation-based Feature Ablation attributions."""
         self.model.eval()
-        X_tensor = torch.tensor(X, dtype=torch.float32, device=self.device)
+        X_tensor = self._torch.tensor(X, dtype=self._torch.float32, device=self.device)
         baseline = self.baseline_tensor.expand(X_tensor.shape[0], -1)
         ablation_attr = self.ablation.attribute(X_tensor, baselines=baseline)
         return ablation_attr.detach().cpu().numpy()

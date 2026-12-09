@@ -11,8 +11,8 @@
 | File | Purpose |
 | :--- | :--- |
 | `.streamlit/config.toml` | Headless server configuration, XSRF protection, 25 MB upload limit, custom ocean theme |
-| `packages.txt` | Debian `apt` packages (`gdal-bin`, `libgdal-dev`, `libspatialindex-dev`) required by `rasterio` and `geopandas` on Streamlit Community Cloud |
-| `requirements.txt` | Python 3.11 dependencies including `langgraph>=0.0.20`, `reportlab`, `chromadb`, `streamlit`, `torch` |
+| `packages.txt` | Minimal Debian `apt` packages (`gdal-bin`, `libgdal-dev`, `libspatialindex-dev`) required by geospatial libraries on Streamlit Community Cloud |
+| `requirements.txt` | Python 3.11 binary-wheel dependencies including CPU-only Linux PyTorch (`--extra-index-url https://download.pytorch.org/whl/cpu`), `numpy<2.0.0`, `langgraph`, `chromadb`, `streamlit`, `reportlab` (without conflicting unused `langchain-community`) |
 | `render.yaml` | One-click Render Blueprint (`PYTHON_VERSION=3.11.9`, Streamlit web service) |
 | `Dockerfile` & `docker-compose.yml` | Multi-service container setup (Streamlit UI `:8501` + FastAPI `:8000`) |
 
